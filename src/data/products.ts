@@ -171,8 +171,6 @@ export const silk: Product = {
 /* SMUD — Ritual de cuidado                                            */
 /* ------------------------------------------------------------------ */
 
-const smudTrio = img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/1_ed42affb-349d-43f1-8eb2-feddb84c6ac1.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD', 1400, 1400, { source: 'oficial-smud', provisional: false, caption: 'SMUD original' })
-const smudBacks = img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/3_1.jpg?v=1777896006&width=1400', 'Borrador de vello SMUD en uso', 1400, 1400, { source: 'oficial-smud', provisional: false, caption: 'SMUD original' })
 
 export const smud: Product = {
   id: 'smud-borrador-vello',
@@ -203,8 +201,6 @@ export const smud: Product = {
       note: 'Color observado en el material del cliente; confirmar denominación oficial.',
       images: [
         img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/1_ed42affb-349d-43f1-8eb2-feddb84c6ac1.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/3_1.jpg?v=1777896006&width=1400', 'Borrador de vello SMUD color original, detalle', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/8.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original, en uso', 1400, 1400, { source: 'oficial-smud', provisional: false }),
       ],
       hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/8.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-smud', provisional: false }),
     },
@@ -217,8 +213,6 @@ export const smud: Product = {
       availability: 'consultar',
       images: [
         img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/77.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/84.png?v=1781110647&width=1400', 'Borrador de vello SMUD negro, otra vista', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/83.png?v=1781110647&width=1400', 'Borrador de vello SMUD negro, detalle', 1400, 1400, { source: 'oficial-smud', provisional: false }),
       ],
       hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/80.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-smud', provisional: false }),
     },
@@ -231,14 +225,12 @@ export const smud: Product = {
       availability: 'consultar',
       images: [
         img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/70.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/76.png?v=1780928037&width=1400', 'Borrador de vello SMUD rosa, otra vista', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/75.png?v=1780928037&width=1400', 'Borrador de vello SMUD rosa, detalle', 1400, 1400, { source: 'oficial-smud', provisional: false }),
       ],
       hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/72.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-smud', provisional: false }),
     },
   ],
   defaultVariant: 'lavanda',
-  gallery: [smudTrio, smudBacks],
+  gallery: [],
   videos: [],
   specs: [
     { label: 'Tipo', value: 'Borrador de vello por fricción' },

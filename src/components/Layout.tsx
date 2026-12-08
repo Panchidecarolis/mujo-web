@@ -272,7 +272,6 @@ export function Footer() {
       </div>
       <div className="wrap ftr2__legal">
         <p>© {year} MUJO</p>
-        <p>Distribuidores oficiales de SMUD.</p>
         <p lang="ja">無常</p>
       </div>
     </footer>
