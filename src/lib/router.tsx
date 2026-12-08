@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react'
 
 /**
  * Router mínimo con dos modos:
@@ -93,6 +93,25 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
+/** Lleva a una sección de la home (productos, esencia, contacto) desde cualquier página. */
+export function useSection() {
+  const { path, navigate } = useRouter()
+  return useCallback(
+    (id: string) => {
+      if (path === '/') {
+        const el = document.getElementById(id)
+        if (el) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: reduce ? 'auto' : 'smooth' })
+        }
+        return
+      }
+      navigate('/', { section: id })
+    },
+    [path, navigate],
+  )
+}
+
 export function useRouter() {
   const c = useContext(Ctx)
   if (!c) throw new Error('useRouter fuera de RouterProvider')
@@ -102,6 +121,7 @@ export function useRouter() {
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   to: string
   state?: Record<string, string>
+  ref?: Ref<HTMLAnchorElement>
 }
 
 export function Link({ to, state, onClick, children, ...rest }: LinkProps) {

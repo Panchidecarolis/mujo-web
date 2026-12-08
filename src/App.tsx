@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { RouterProvider, useRouter } from '@/lib/router'
 import { ScrollTrigger } from '@/lib/motion'
 import { Cursor, FloatingContact, Footer, Header, PageTransition } from '@/components/Layout'
-import { CareCollectionPage, CatalogPage, ContactPage, EssencePage, FaqPage, HomePage, NotFoundPage, RestCollectionPage } from '@/pages/Pages'
+import { HomePage, NotFoundPage } from '@/pages/Home'
 import { SilkProductPage, SmudProductPage } from '@/pages/ProductPage'
 
 function Routes() {
@@ -16,22 +16,20 @@ function Routes() {
   switch (path) {
     case '/':
       return <HomePage />
-    case '/colecciones':
-      return <CatalogPage />
-    case '/colecciones/descanso':
-      return <RestCollectionPage />
-    case '/colecciones/cuidado':
-      return <CareCollectionPage />
     case '/productos/funda-de-seda':
       return <SilkProductPage />
     case '/productos/smud-borrador-de-vello':
       return <SmudProductPage />
+    // Rutas de la primera versión: ahora son secciones de la home.
+    case '/colecciones':
+    case '/colecciones/descanso':
+    case '/colecciones/cuidado':
+      return <HomePage section="productos" />
     case '/esencia':
-      return <EssencePage />
+      return <HomePage section="esencia" />
     case '/contacto':
-      return <ContactPage />
     case '/preguntas-frecuentes':
-      return <FaqPage />
+      return <HomePage section="contacto" />
     default:
       return <NotFoundPage />
   }

@@ -34,3 +34,9 @@
 | Superficie de seda animada | Generativa (código) | Es una ilustración, no una foto | Puede quedar como recurso de marca |
 
 No se usaron imágenes ni videos de trysmud.com (ver `FUENTES.md`).
+
+## Iteración 2
+- Confirmar que la variante oficial «Original» de SMUD corresponde al color lavanda que vende MUJO, y si se suma Teal.
+- Autorización de SMUD para usar sus imágenes oficiales (hoy se cargan desde su CDN y la ficha lo aclara al pie).
+- Descargar esas imágenes al repo cuando haya autorización: el entorno de trabajo no tiene acceso a la CDN de Shopify, así que no pude revisarlas visualmente.
+- Las fundas son reconstrucciones de flyers (mejoradas con IA). Lo ideal sigue siendo fotografía de producto real sobre fondo neutro.

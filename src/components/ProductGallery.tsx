@@ -1,68 +1,88 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent as RMouseEvent } from 'react'
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
-import type { ProductImage } from '@/data/types'
+import type { ProductImage, ProductVariant } from '@/data/types'
 import { Img } from './ui'
-import { gsap, prefersReducedMotion } from '@/lib/motion'
+import { asset } from '@/lib/asset'
 
 /**
- * Galería de ficha: composición editorial en desktop, carrusel táctil con swipe en mobile,
- * lightbox con navegación por teclado y zoom.
+ * Galería de ficha.
+ * - Escenario fijo (mismo lienzo para todas las fotos): las variantes se apilan y cambian
+ *   con crossfade, sin saltos de escala ni de layout.
+ * - Miniaturas debajo; en mobile, swipe sobre el escenario.
+ * - Click en el escenario: lightbox con zoom.
  */
-export function ProductGallery({ images, label }: { images: ProductImage[]; label: string }) {
+export function ProductGallery({
+  variants,
+  active,
+  extras,
+  label,
+}: {
+  variants: ProductVariant[]
+  active: string
+  extras: ProductImage[]
+  label: string
+}) {
+  const [view, setView] = useState(0)
   const [lb, setLb] = useState<number | null>(null)
-  const [idx, setIdx] = useState(0)
-  const track = useRef<HTMLDivElement>(null)
-  const root = useRef<HTMLDivElement>(null)
-  const key = images.map((i) => i.src).join('|')
+  const current = variants.find((v) => v.id === active) ?? variants[0]
+  const all = [current.images[0], ...extras]
 
-  // Reinicia y anima la entrada cuando cambia la variante.
-  useEffect(() => {
-    setIdx(0)
-    track.current?.scrollTo({ left: 0 })
-    if (!root.current || prefersReducedMotion()) return
-    gsap.fromTo(
-      root.current.querySelectorAll('.pg__item'),
-      { clipPath: 'inset(0% 0% 100% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', stagger: 0.07 },
-    )
-  }, [key])
+  useEffect(() => setView(0), [active])
 
-  const onScroll = () => {
-    const t = track.current
-    if (!t) return
-    setIdx(Math.round(t.scrollLeft / t.clientWidth))
-  }
-  const go = (i: number) => {
-    const t = track.current
-    if (!t) return
-    t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' })
-  }
+  const touch = useRef<number | null>(null)
+  const step = (d: number) => setView((x) => (x + d + all.length) % all.length)
 
   return (
-    <div className="pg" ref={root} aria-label={`Galería: ${label}`} role="region">
-      <div className="pg__track" ref={track} onScroll={onScroll}>
-        {images.map((im, i) => (
-          <figure key={im.src + i} className={`pg__item ${i === 0 ? 'pg__item--hero' : ''}`}>
-            <button type="button" className="pg__open" onClick={() => setLb(i)} data-cursor="Ampliar" aria-label={`Ampliar imagen ${i + 1} de ${images.length}: ${im.alt}`}>
-              <Img image={im} priority={i === 0} sizes="(max-width: 767px) 100vw, 55vw" />
-            </button>
-            {im.caption && <figcaption>{im.caption}</figcaption>}
-            {im.provisional && <span className="prov">{im.source === 'generativo' ? 'Textura generativa' : 'Imagen provisional'}</span>}
-          </figure>
-        ))}
+    <div className="pg2" role="region" aria-label={`Galería: ${label}`}>
+      <div
+        className="pg2__stage"
+        onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touch.current === null) return
+          const dx = e.changedTouches[0].clientX - touch.current
+          if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1)
+          touch.current = null
+        }}
+      >
+        <button type="button" className="pg2__open" onClick={() => setLb(view)} data-cursor="Ampliar" aria-label={`Ampliar: ${all[view].alt}`}>
+          {variants.map((v) => (
+            <span key={v.id} className={`pg2__layer ${v.id === active && view === 0 ? 'is-on' : ''}`} aria-hidden={!(v.id === active && view === 0)}>
+              <Img image={v.images[0]} priority={v.id === active} sizes="(max-width: 767px) 100vw, 56vw" className={v.images[0].blend ? 'is-blend' : ''} />
+            </span>
+          ))}
+          {extras.map((im, i) => (
+            <span key={im.src + i} className={`pg2__layer ${view === i + 1 ? 'is-on' : ''} ${im.cutout || im.blend ? '' : 'pg2__layer--photo'}`} aria-hidden={view !== i + 1}>
+              <Img image={im} sizes="(max-width: 767px) 100vw, 56vw" className={im.blend ? 'is-blend' : ''} />
+            </span>
+          ))}
+        </button>
+        {all.length > 1 && (
+          <div className="pg2__dots" aria-hidden="true">
+            {all.map((_, i) => (
+              <span key={i} className={i === view ? 'is-on' : ''} />
+            ))}
+          </div>
+        )}
       </div>
-      {images.length > 1 && (
-        <div className="pg__dots">
-          <span className="pg__count">
-            {idx + 1} / {images.length}
-          </span>
-          {images.map((_, i) => (
-            <button key={i} type="button" className={i === idx ? 'is-on' : ''} onClick={() => go(i)} aria-label={`Ir a la imagen ${i + 1}`} />
+      {all.length > 1 && (
+        <div className="pg2__thumbs" role="tablist" aria-label="Fotos">
+          {all.map((im, i) => (
+            <button
+              key={im.src + i}
+              type="button"
+              role="tab"
+              aria-selected={i === view}
+              className={`pg2__thumb ${i === view ? 'is-on' : ''}`}
+              onClick={() => setView(i)}
+              aria-label={`Ver foto ${i + 1}: ${im.alt}`}
+            >
+              <Img image={im} sizes="96px" className={im.blend ? 'is-blend' : ''} />
+            </button>
           ))}
         </div>
       )}
-      {lb !== null && <Lightbox images={images} start={lb} onClose={() => setLb(null)} />}
+      {lb !== null && <Lightbox images={all} start={lb} onClose={() => setLb(null)} />}
     </div>
   )
 }
@@ -153,7 +173,7 @@ function Lightbox({ images, start, onClose }: { images: ProductImage[]; start: n
       >
         <img
           key={im.src}
-          src={`${import.meta.env.BASE_URL}${im.src}`}
+          src={asset(im.src)}
           alt={im.alt}
           width={im.width}
           height={im.height}

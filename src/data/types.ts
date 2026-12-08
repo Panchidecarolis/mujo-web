@@ -20,6 +20,8 @@ export interface ProductImage {
   caption?: string
   /** PNG recortado sin fondo: se muestra entero (contain) sobre la superficie. */
   cutout?: boolean
+  /** Foto de producto sobre fondo claro: se integra a la superficie con multiply. */
+  blend?: boolean
 }
 
 export interface ProductVideo {
@@ -80,6 +82,10 @@ export interface Product {
   collection: 'descanso' | 'cuidado'
   category: string
   tagline: string
+  /** Línea funcional para tarjetas y menú. */
+  summary: string
+  /** Marca o línea visible sobre el nombre. */
+  line: string
   description: string
   longDescription: string[]
   variants: ProductVariant[]

@@ -15,22 +15,22 @@ const img = (
 const silkStack = img(
   'images/silk/stack-cuatro-colores.png',
   'Cuatro fundas de almohada de seda apiladas: rosa Dior, beige, gris y negro',
-  727,
-  654,
-  { caption: 'Las cuatro variantes', cutout: true },
+  1445,
+  1289,
+  { caption: 'Las cuatro variantes', cutout: true, provisional: false },
 )
 const silkAmbient = img(
   'images/silk/ambiente-beige.webp',
   'Funda de seda color beige sobre una cama de lino, con luz cálida',
-  853,
-  452,
+  1706,
+  904,
   { caption: 'Ambientación · color Beige' },
 )
 const silkFold = img(
   'images/silk/detalle-pliegue.webp',
   'Detalle del brillo y los pliegues de la seda color beige',
-  523,
-  292,
+  1046,
+  584,
   { caption: 'Detalle de pliegue' },
 )
 
@@ -44,8 +44,10 @@ export const silk: Product = {
   collection: 'descanso',
   category: 'Ritual de descanso',
   tagline: 'Descansá en seda. Despertá diferente.',
+  summary: 'Funda de almohada de 100 % seda natural, 22 momme.',
+  line: 'MUJO Silk',
   description:
-    'Seda natural de 22 momme, de tacto liso y brillo sereno. Una funda pensada para que el descanso también sea un momento de cuidado.',
+    'Seda natural de 22 momme, de tacto liso y brillo sereno, en medida estándar de 51 × 76 cm.',
   longDescription: [
     'La funda MUJO está confeccionada en 100 % seda natural de 22 momme, un gramaje que se percibe en la mano: más cuerpo, más densidad, una caída suave y un brillo que cambia con la luz.',
     'Su superficie lisa reduce el roce entre la almohada, el cabello y el rostro. Es un gesto simple que transforma la manera en que empezás y terminás el día.',
@@ -58,7 +60,7 @@ export const silk: Product = {
       ambient: '#F2E2DE',
       ambientInk: '#2E2624',
       availability: 'consultar',
-      images: [img('images/silk/funda-rosa-dior.png', 'Funda de almohada de seda color rosa Dior', 756, 454, { cutout: true })],
+      images: [img('images/silk/funda-rosa-dior.png', 'Funda de almohada de seda color rosa Dior', 1503, 908, { cutout: true, provisional: false })],
     },
     {
       id: 'beige',
@@ -67,7 +69,7 @@ export const silk: Product = {
       ambient: '#EFE5D7',
       ambientInk: '#2E2A25',
       availability: 'consultar',
-      images: [img('images/silk/funda-beige.png', 'Funda de almohada de seda color beige', 756, 454, { cutout: true }), silkAmbient],
+      images: [img('images/silk/funda-beige.png', 'Funda de almohada de seda color beige', 1503, 908, { cutout: true, provisional: false })],
     },
     {
       id: 'gris',
@@ -76,7 +78,7 @@ export const silk: Product = {
       ambient: '#E5E3DF',
       ambientInk: '#2A2928',
       availability: 'consultar',
-      images: [img('images/silk/funda-gris.png', 'Funda de almohada de seda color gris', 756, 454, { cutout: true })],
+      images: [img('images/silk/funda-gris.png', 'Funda de almohada de seda color gris', 1503, 908, { cutout: true, provisional: false })],
     },
     {
       id: 'negro',
@@ -85,11 +87,11 @@ export const silk: Product = {
       ambient: '#2C2A28',
       ambientInk: '#F4EEE6',
       availability: 'consultar',
-      images: [img('images/silk/funda-negro.png', 'Funda de almohada de seda color negro', 756, 454, { cutout: true })],
+      images: [img('images/silk/funda-negro.png', 'Funda de almohada de seda color negro', 1503, 908, { cutout: true, provisional: false })],
     },
   ],
   defaultVariant: 'rosa-dior',
-  gallery: [silkStack, silkFold],
+  gallery: [silkStack, silkAmbient, silkFold],
   videos: [],
   specs: [
     { label: 'Material', value: '100 % seda natural' },
@@ -169,8 +171,8 @@ export const silk: Product = {
 /* SMUD — Ritual de cuidado                                            */
 /* ------------------------------------------------------------------ */
 
-const smudTrio = img('images/smud/trio-cristal.webp', 'Tres borradores de vello SMUD con la superficie de cristal hacia arriba: lavanda, negro y rosa', 848, 480, { caption: 'Superficie de cristal' })
-const smudBacks = img('images/smud/trio-dorso.webp', 'Dorso ergonómico de los borradores en lavanda, negro y rosa', 848, 480, { caption: 'Dorso ergonómico' })
+const smudTrio = img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/1_ed42affb-349d-43f1-8eb2-feddb84c6ac1.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, caption: 'SMUD original' })
+const smudBacks = img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/3_1.jpg?v=1777896006&width=1400', 'Borrador de vello SMUD en uso', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, caption: 'SMUD original' })
 
 export const smud: Product = {
   id: 'smud-borrador-vello',
@@ -182,6 +184,8 @@ export const smud: Product = {
   collection: 'cuidado',
   category: 'Ritual de cuidado',
   tagline: 'Piel suave, sin cuchillas ni baterías.',
+  summary: 'Borrador de vello de cristal, reutilizable y sin baterías.',
+  line: 'SMUD',
   description:
     'Un borrador de vello de cristal, reutilizable, que actúa por fricción con movimientos circulares suaves. Sin cuchillas, sin baterías, sin cremas.',
   longDescription: [
@@ -198,11 +202,11 @@ export const smud: Product = {
       availability: 'consultar',
       note: 'Color observado en el material del cliente; confirmar denominación oficial.',
       images: [
-        img('images/smud/mano-lavanda.webp', 'Mano sosteniendo el borrador SMUD lavanda, con la superficie de cristal a la vista', 508, 480),
-        img('images/smud/perfil-lavanda.webp', 'Perfil del borrador SMUD lavanda, sostenido en la palma', 680, 480),
-        img('images/smud/detalle-cristal.webp', 'Detalle de la textura del cristal del borrador SMUD', 450, 400),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/1_ed42affb-349d-43f1-8eb2-feddb84c6ac1.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/3_1.jpg?v=1777896006&width=1400', 'Borrador de vello SMUD color original, detalle', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/8.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original, en uso', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
       ],
-      hoverImage: img('images/smud/dorso-lavanda.webp', 'Dorso del borrador SMUD lavanda', 320, 440),
+      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/8.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
     },
     {
       id: 'negro',
@@ -212,10 +216,11 @@ export const smud: Product = {
       ambientInk: '#232220',
       availability: 'consultar',
       images: [
-        img('images/smud/mano-negro.webp', 'Mano sosteniendo el borrador SMUD negro, con la superficie de cristal a la vista', 508, 480),
-        img('images/smud/detalle-negro.webp', 'Borrador SMUD negro visto de cerca', 550, 460),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/77.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/84.png?v=1781110647&width=1400', 'Borrador de vello SMUD negro, otra vista', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/83.png?v=1781110647&width=1400', 'Borrador de vello SMUD negro, detalle', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
       ],
-      hoverImage: img('images/smud/dorso-negro.webp', 'Dorso del borrador SMUD negro', 320, 440),
+      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/80.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
     },
     {
       id: 'rosa',
@@ -224,28 +229,17 @@ export const smud: Product = {
       ambient: '#EEDFDD',
       ambientInk: '#2B2324',
       availability: 'consultar',
-      images: [img('images/smud/mano-rosa.webp', 'Mano sosteniendo el borrador SMUD rosa, con la superficie de cristal a la vista', 508, 480)],
-      hoverImage: img('images/smud/dorso-rosa.webp', 'Dorso del borrador SMUD rosa', 320, 440),
+      images: [
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/70.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/76.png?v=1780928037&width=1400', 'Borrador de vello SMUD rosa, otra vista', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/75.png?v=1780928037&width=1400', 'Borrador de vello SMUD rosa, detalle', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
+      ],
+      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/72.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-pendiente-autorizacion', provisional: true, blend: true }),
     },
   ],
   defaultVariant: 'lavanda',
   gallery: [smudTrio, smudBacks],
-  videos: [
-    {
-      src: 'videos/smud-uso-mano.mp4',
-      poster: 'videos/smud-uso-mano-poster.webp',
-      alt: 'Una mano toma el borrador SMUD lavanda y muestra la superficie de cristal',
-      source: 'cliente',
-      provisional: true,
-    },
-    {
-      src: 'videos/smud-variantes.mp4',
-      poster: 'videos/smud-variantes-poster.webp',
-      alt: 'Recorrido por los tres colores del borrador SMUD',
-      source: 'cliente',
-      provisional: true,
-    },
-  ],
+  videos: [],
   specs: [
     { label: 'Tipo', value: 'Borrador de vello por fricción' },
     { label: 'Superficie', value: 'Cristal texturado' },

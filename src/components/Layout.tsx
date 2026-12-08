@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowUpRight, MessageCircle, X } from 'lucide-react'
-import { Link, useRouter } from '@/lib/router'
+import { Link, useRouter, useSection } from '@/lib/router'
 import { gsap, prefersReducedMotion, isTouch } from '@/lib/motion'
 import { site } from '@/config/site'
 import { whatsappLink } from '@/lib/whatsapp'
 import { silk, smud } from '@/data/products'
-import { Branch, Logo, Petal, Seal } from './Brand'
+import { Logo, Petal, Seal } from './Brand'
 import { Img } from './ui'
 
 /* ------------------------------------------------------------------ */
@@ -14,6 +14,7 @@ import { Img } from './ui'
 /* ------------------------------------------------------------------ */
 export function Header() {
   const { path } = useRouter()
+  const go = useSection()
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [mega, setMega] = useState(false)
@@ -76,23 +77,18 @@ export function Header() {
                   aria-controls="mega"
                   onClick={() => setMega((m) => (Date.now() - hoverAt.current < 600 ? true : !m))}
                 >
-                  Colecciones
+                  Productos
                 </button>
               </li>
               <li>
-                <Link to="/esencia" className="nlink">
+                <button type="button" className="nlink" onClick={() => go('esencia')}>
                   Nuestra esencia
-                </Link>
+                </button>
               </li>
               <li>
-                <Link to="/preguntas-frecuentes" className="nlink">
-                  Preguntas
-                </Link>
-              </li>
-              <li>
-                <Link to="/contacto" className="nlink">
+                <button type="button" className="nlink" onClick={() => go('contacto')}>
                   Contacto
-                </Link>
+                </button>
               </li>
             </ul>
           </nav>
@@ -103,7 +99,7 @@ export function Header() {
             rel="noopener noreferrer"
           >
             <span className="hdr__wa-dot" aria-hidden="true" />
-            Escribinos
+            Consultar
           </a>
           <button
             type="button"
@@ -124,62 +120,25 @@ export function Header() {
 }
 
 function MegaMenu({ open, onEnter, onLeave }: { open: boolean; onEnter: () => void; onLeave: () => void }) {
-  const [hover, setHover] = useState<'descanso' | 'cuidado' | null>(null)
   return (
-    <div
-      id="mega"
-      className={`mega ${open ? 'is-open' : ''}`}
-      onPointerEnter={onEnter}
-      onPointerLeave={onLeave}
-      inert={!open}
-    >
-      <div className="mega__inner">
-        <div className="mega__links">
-          <p className="mega__kicker">Colecciones</p>
-          <ul>
-            <li>
-              <Link to="/colecciones" className="mega__link" onPointerEnter={() => setHover(null)}>
-                Ver todos los productos
-              </Link>
-            </li>
-            <li>
-              <Link to="/colecciones/descanso" className="mega__link" onPointerEnter={() => setHover('descanso')}>
-                Ritual de descanso
-                <small>MUJO Silk</small>
-              </Link>
-            </li>
-            <li>
-              <Link to="/colecciones/cuidado" className="mega__link" onPointerEnter={() => setHover('cuidado')}>
-                Ritual de cuidado
-                <small>SMUD</small>
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <Link
-          to={silk.route}
-          className={`mega__card mega__card--silk ${hover === 'cuidado' ? 'is-dim' : ''}`}
-          onPointerEnter={() => setHover('descanso')}
-        >
-          <div className="mega__img">
-            <Img image={silk.variants[0].images[0]} />
-          </div>
-          <span className="mega__cap">
-            Funda de seda natural <em>22 momme</em>
-          </span>
-        </Link>
-        <Link
-          to={smud.route}
-          className={`mega__card mega__card--smud ${hover === 'descanso' ? 'is-dim' : ''}`}
-          onPointerEnter={() => setHover('cuidado')}
-        >
-          <div className="mega__img">
-            <Img image={smud.gallery[0]} />
-          </div>
-          <span className="mega__cap">
-            SMUD <em>Borrador de vello</em>
-          </span>
-        </Link>
+    <div id="mega" className={`mega2 ${open ? 'is-open' : ''}`} onPointerEnter={onEnter} onPointerLeave={onLeave} inert={!open}>
+      <div className="mega2__inner">
+        {[silk, smud].map((p) => {
+          const im = p.variants.find((v) => v.id === p.defaultVariant)!.images[0]
+          return (
+            <Link key={p.id} to={p.route} className={`mega2__card mega2__card--${p.collection}`}>
+              <span className="mega2__img">
+                <Img image={im} sizes="200px" className={im.blend ? 'is-blend' : ''} />
+              </span>
+              <span className="mega2__txt">
+                <span className="mega2__line">{p.line}</span>
+                <span className="mega2__name">{p.brand === 'MUJO' ? 'Funda de seda natural' : 'Borrador de vello'}</span>
+                <span className="mega2__sum">{p.summary}</span>
+              </span>
+              <ArrowUpRight className="mega2__arrow" size={16} strokeWidth={1.3} aria-hidden="true" />
+            </Link>
+          )
+        })}
       </div>
     </div>
   )
@@ -187,6 +146,7 @@ function MegaMenu({ open, onEnter, onLeave }: { open: boolean; onEnter: () => vo
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
+  const go = useSection()
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -209,15 +169,6 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     }
   }, [open, onClose])
 
-  const items: [string, string, string?][] = [
-    ['/', 'Inicio'],
-    ['/colecciones', 'Colecciones'],
-    ['/colecciones/descanso', 'Ritual de descanso', 'sub'],
-    ['/colecciones/cuidado', 'Ritual de cuidado', 'sub'],
-    ['/esencia', 'Nuestra esencia'],
-    ['/preguntas-frecuentes', 'Preguntas frecuentes'],
-    ['/contacto', 'Contacto'],
-  ]
   return (
     <div
       ref={ref}
@@ -236,16 +187,38 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </button>
       </div>
       <nav className="mmenu__nav" aria-label="Menú móvil">
-        <ul>
-          {items.map(([to, label, kind]) => (
-            <li key={to} className={kind === 'sub' ? 'is-sub' : ''}>
-              <span className="mmenu__mask">
-                <Link to={to} data-m onClick={onClose}>
-                  {label}
+        <p className="mmenu__k" data-m>
+          Productos
+        </p>
+        <ul className="mmenu__prods">
+          {[silk, smud].map((p) => {
+            const im = p.variants.find((v) => v.id === p.defaultVariant)!.images[0]
+            return (
+              <li key={p.id} data-m>
+                <Link to={p.route} onClick={onClose} className="mmenu__prod">
+                  <span className="mmenu__thumb">
+                    <Img image={im} sizes="96px" className={im.blend ? 'is-blend' : ''} />
+                  </span>
+                  <span>
+                    <small>{p.line}</small>
+                    {p.brand === 'MUJO' ? 'Funda de seda natural' : 'Borrador de vello'}
+                  </span>
                 </Link>
-              </span>
-            </li>
-          ))}
+              </li>
+            )
+          })}
+        </ul>
+        <ul className="mmenu__links">
+          <li data-m>
+            <button type="button" onClick={() => { onClose(); go('esencia') }}>
+              Nuestra esencia
+            </button>
+          </li>
+          <li data-m>
+            <button type="button" onClick={() => { onClose(); go('contacto') }}>
+              Contacto
+            </button>
+          </li>
         </ul>
       </nav>
       <div className="mmenu__foot" data-m>
@@ -272,62 +245,35 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 /* ------------------------------------------------------------------ */
 export function Footer() {
   const year = new Date().getFullYear()
+  const go = useSection()
   return (
-    <footer className="ftr">
-      <div className="wrap ftr__grid">
-        <div className="ftr__intro">
-          <p className="ftr__claim serif">
-            La suavidad
-            <br />
-            de lo <em>cotidiano</em>.
-          </p>
-          <p className="ftr__caps caps">{site.claim}</p>
-          <Branch className="ftr__branch" />
+    <footer className="ftr2">
+      <div className="wrap ftr2__grid">
+        <div className="ftr2__brand">
+          <Logo />
+          <p className="ftr2__claim">{site.claim}</p>
         </div>
-        <nav className="ftr__col" aria-label="Navegación del pie">
-          <p className="ftr__h">Navegación</p>
-          <ul>
-            <li><Link to="/" className="ulink">Inicio</Link></li>
-            <li><Link to="/esencia" className="ulink">Nuestra esencia</Link></li>
-            <li><Link to="/preguntas-frecuentes" className="ulink">Preguntas frecuentes</Link></li>
-            <li><Link to="/contacto" className="ulink">Contacto</Link></li>
-          </ul>
+        <nav className="ftr2__col" aria-label="Productos">
+          <p className="ftr2__h">Productos</p>
+          <Link to={silk.route} className="ulink">Funda de seda natural</Link>
+          <Link to={smud.route} className="ulink">SMUD · Borrador de vello</Link>
         </nav>
-        <nav className="ftr__col" aria-label="Colecciones">
-          <p className="ftr__h">Colecciones</p>
-          <ul>
-            <li><Link to="/colecciones" className="ulink">Todos los productos</Link></li>
-            <li><Link to="/colecciones/descanso" className="ulink">Ritual de descanso</Link></li>
-            <li><Link to="/colecciones/cuidado" className="ulink">Ritual de cuidado</Link></li>
-            <li><Link to={silk.route} className="ulink">Funda de seda</Link></li>
-            <li><Link to={smud.route} className="ulink">SMUD</Link></li>
-          </ul>
+        <nav className="ftr2__col" aria-label="MUJO">
+          <p className="ftr2__h">MUJO</p>
+          <button type="button" className="ulink" onClick={() => go('esencia')}>Nuestra esencia</button>
+          <button type="button" className="ulink" onClick={() => go('contacto')}>Contacto</button>
         </nav>
-        <div className="ftr__col">
-          <p className="ftr__h">Contacto</p>
-          <ul>
-            <li>
-              <a className="ulink" href={whatsappLink({ source: 'footer' })} target="_blank" rel="noopener noreferrer">
-                WhatsApp {site.whatsapp.display}
-              </a>
-            </li>
-            <li className="ftr__note">Atención personalizada por WhatsApp.</li>
-          </ul>
+        <div className="ftr2__col">
+          <p className="ftr2__h">WhatsApp</p>
+          <a className="ulink" href={whatsappLink({ source: 'footer' })} target="_blank" rel="noopener noreferrer">
+            {site.whatsapp.display}
+          </a>
         </div>
       </div>
-      <div className="ftr__mark" aria-hidden="true">
-        <span>M</span>
-        <span>U</span>
-        <span>J</span>
-        <span>O</span>
-        <Seal size={44} className="ftr__seal" />
-      </div>
-      <div className="wrap ftr__legal">
-        <p>© {year} MUJO. Todos los derechos reservados.</p>
-        <p>
-          SMUD es una marca de su titular. Las imágenes y datos de esta versión son provisionales y están sujetos a confirmación.
-        </p>
-        <p className="jp">無常 · Mujō</p>
+      <div className="wrap ftr2__legal">
+        <p>© {year} MUJO</p>
+        <p>SMUD es una marca de su titular.</p>
+        <p lang="ja">無常</p>
       </div>
     </footer>
   )

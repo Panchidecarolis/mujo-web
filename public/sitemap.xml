@@ -2,12 +2,6 @@
 <!-- Dominio pendiente de confirmación -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mujo.com.ar/</loc></url>
-  <url><loc>https://mujo.com.ar/colecciones</loc></url>
-  <url><loc>https://mujo.com.ar/colecciones/descanso</loc></url>
-  <url><loc>https://mujo.com.ar/colecciones/cuidado</loc></url>
   <url><loc>https://mujo.com.ar/productos/funda-de-seda</loc></url>
   <url><loc>https://mujo.com.ar/productos/smud-borrador-de-vello</loc></url>
-  <url><loc>https://mujo.com.ar/esencia</loc></url>
-  <url><loc>https://mujo.com.ar/contacto</loc></url>
-  <url><loc>https://mujo.com.ar/preguntas-frecuentes</loc></url>
 </urlset>
