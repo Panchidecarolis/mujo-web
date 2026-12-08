@@ -1,7 +1,8 @@
 # MUJO — e-commerce visual (v0.1, validación con el cliente)
 
 Sitio de MUJO: catálogo premium sin carrito ni pagos, con consultas por WhatsApp.
-Dos rituales: **MUJO Silk** (fundas de seda natural, 22 momme) y **SMUD** (borrador de vello de cristal).
+Dos productos: la **funda de almohada de seda natural** (22 momme) y **Sakura** (borrador de vello de cristal).
+Identidad: rosa Dior y marfil, con un sistema gráfico propio de carpas koi, sakura y ondas en SVG.
 
 ## Ejecutar
 
@@ -45,14 +46,13 @@ src/
   lib/motion.ts          GSAP, useGsap (limpieza automática), reduced motion
   components/            Header + MegaMenu + MobileMenu, Footer, FloatingContact, ProductCard,
                          ProductGallery (+ Lightbox con zoom y swipe), ColorSelector, WhatsAppCTA,
-                         RevealHeading, ImageReveal, LazyVideo, Accordion, SilkCanvas, Brand (logo, sello, pétalo, rama)
-  sections/home/         Las 10 secciones de la home
-  pages/                 Catálogo, colecciones, fichas, esencia, contacto, FAQ, 404
+                         Accordion, Brand (logo), Koi (estanque del hero, carpas, sakura, ondas)
+  lib/koi-geometry.ts    Geometría de las carpas koi y la flor de sakura (SVG generado)
+  pages/                 Home (hero · filosofía · productos · contacto), fichas, 404
 public/
-  images/silk, images/smud, videos, brand
+  images/silk, images/sakura, brand
 scripts/
-  process_assets.py      Recortes y tratamiento de las imágenes del cliente
-  qa.mjs, shot.mjs, interact.mjs   QA visual con Chrome (playwright-core)
+  shot.mjs, fullpage.mjs QA visual con Chrome (playwright-core)
 docs/                    Pendientes, fuentes, fotografía y e-commerce futuro
 ```
 

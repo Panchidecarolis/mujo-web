@@ -3,7 +3,7 @@ import type { FaqItem } from './types'
 export const generalFaq: FaqItem[] = [
   {
     q: '¿Qué significa MUJO?',
-    a: 'Viene de Mujō (無常), una palabra japonesa que nombra la impermanencia. Para nosotros es una invitación a habitar el presente y disfrutar los pequeños rituales de cada día.',
+    a: 'Viene de Mujō (無常), una palabra japonesa que nombra la impermanencia. Para nosotros es una forma de mirar: apreciar lo simple y los pequeños momentos de cada día.',
   },
   {
     q: '¿MUJO es una marca japonesa?',
@@ -20,11 +20,6 @@ export const generalFaq: FaqItem[] = [
   {
     q: '¿Hacen envíos a todo el país?',
     a: 'Coordinamos el envío por WhatsApp al confirmar tu pedido.',
-    pending: true,
-  },
-  {
-    q: '¿Qué relación tiene MUJO con SMUD?',
-    a: 'SMUD es una marca de su titular. En MUJO lo incluimos dentro de nuestro ritual de cuidado y respondemos tus consultas sobre el producto.',
     pending: true,
   },
 ]

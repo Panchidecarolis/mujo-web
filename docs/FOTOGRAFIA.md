@@ -2,7 +2,7 @@
 
 Con fotos reales se puede retirar todo recurso provisional. Formato de entrega: RAW + JPG de 3000 px de lado mayor como mínimo.
 
-## MUJO Silk
+## Funda de seda natural
 
 1. **Packshot por color** (4): funda sola, de frente y a 3/4, sobre fondo marfil liso, luz natural difusa lateral. Mismo encuadre para los cuatro colores, así el selector cambia sólo el producto.
 2. **Pila de las cuatro fundas**: la imagen de identidad. Vertical y horizontal.
@@ -12,9 +12,9 @@ Con fotos reales se puede retirar todo recurso provisional. Formato de entrega: 
 6. **Gesto**: una mano que acomoda la funda; perfil dormido, sin rostro reconocible si no hay modelo con permiso.
 7. **Packaging**: caja, bolsa y tarjeta reales, si existen.
 
-## SMUD
+## Sakura
 
-1. **Packshot por color** sobre fondo mineral (piedra, arcilla o gris cálido), cara de cristal y dorso.
+1. **Packshot por color**: cara de cristal y carcasa, con el mismo encuadre que las portadas en mano.
 2. **Macro del cristal texturado**.
 3. **Uso**: mano en movimiento circular sobre la pierna o el brazo, en seco y en la ducha (gotas, vapor).
 4. **Video de uso** de 6 a 10 s, horizontal y vertical, sin texto incrustado.
@@ -22,4 +22,4 @@ Con fotos reales se puede retirar todo recurso provisional. Formato de entrega: 
 
 ## Dirección general
 
-Luz natural difusa, sombras suaves, tonos crema y minerales, composiciones con aire. Sin flores en cada foto, sin fondos floreados, sin textos incrustados.
+Luz natural difusa, sombras suaves, fondos marfil o rosa muy claro, composiciones con aire. Las koi y la sakura ya viven en la gráfica de la web: no hacen falta en cada foto. Sin textos incrustados.

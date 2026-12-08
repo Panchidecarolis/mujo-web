@@ -5,8 +5,9 @@ import { Link, useRouter, useSection } from '@/lib/router'
 import { gsap, prefersReducedMotion, isTouch } from '@/lib/motion'
 import { site } from '@/config/site'
 import { whatsappLink } from '@/lib/whatsapp'
-import { silk, smud } from '@/data/products'
-import { Logo, Petal, Seal } from './Brand'
+import { products } from '@/data/products'
+import { Logo } from './Brand'
+import { SakuraMark, WaveDivider } from './Koi'
 import { Img } from './ui'
 
 /* ------------------------------------------------------------------ */
@@ -69,6 +70,11 @@ export function Header() {
           </Link>
           <nav className="hdr__nav" aria-label="Principal">
             <ul>
+              <li>
+                <button type="button" className="nlink" onClick={() => go('esencia')}>
+                  Nuestra esencia
+                </button>
+              </li>
               <li onPointerEnter={openMega} onPointerLeave={closeMega}>
                 <button
                   type="button"
@@ -78,11 +84,6 @@ export function Header() {
                   onClick={() => setMega((m) => (Date.now() - hoverAt.current < 600 ? true : !m))}
                 >
                   Productos
-                </button>
-              </li>
-              <li>
-                <button type="button" className="nlink" onClick={() => go('esencia')}>
-                  Nuestra esencia
                 </button>
               </li>
               <li>
@@ -123,7 +124,7 @@ function MegaMenu({ open, onEnter, onLeave }: { open: boolean; onEnter: () => vo
   return (
     <div id="mega" className={`mega2 ${open ? 'is-open' : ''}`} onPointerEnter={onEnter} onPointerLeave={onLeave} inert={!open}>
       <div className="mega2__inner">
-        {[silk, smud].map((p) => {
+        {products.map((p) => {
           const im = p.variants.find((v) => v.id === p.defaultVariant)!.images[0]
           return (
             <Link key={p.id} to={p.route} className={`mega2__card mega2__card--${p.collection}`}>
@@ -132,7 +133,7 @@ function MegaMenu({ open, onEnter, onLeave }: { open: boolean; onEnter: () => vo
               </span>
               <span className="mega2__txt">
                 <span className="mega2__line">{p.line}</span>
-                <span className="mega2__name">{p.brand === 'MUJO' ? 'Funda de seda natural' : 'Borrador de vello'}</span>
+                <span className="mega2__name">{p.title}</span>
                 <span className="mega2__sum">{p.summary}</span>
               </span>
               <ArrowUpRight className="mega2__arrow" size={16} strokeWidth={1.3} aria-hidden="true" />
@@ -187,11 +188,18 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </button>
       </div>
       <nav className="mmenu__nav" aria-label="Menú móvil">
+        <ul className="mmenu__links">
+          <li data-m>
+            <button type="button" onClick={() => { onClose(); go('esencia') }}>
+              Nuestra esencia
+            </button>
+          </li>
+        </ul>
         <p className="mmenu__k" data-m>
           Productos
         </p>
         <ul className="mmenu__prods">
-          {[silk, smud].map((p) => {
+          {products.map((p) => {
             const im = p.variants.find((v) => v.id === p.defaultVariant)!.images[0]
             return (
               <li key={p.id} data-m>
@@ -210,11 +218,6 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </ul>
         <ul className="mmenu__links">
           <li data-m>
-            <button type="button" onClick={() => { onClose(); go('esencia') }}>
-              Nuestra esencia
-            </button>
-          </li>
-          <li data-m>
             <button type="button" onClick={() => { onClose(); go('contacto') }}>
               Contacto
             </button>
@@ -232,10 +235,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           </span>
         </a>
         <p className="mmenu__claim">
-          <Seal size={18} /> {site.claim}
+          <SakuraMark size={14} /> {site.claim}
         </p>
       </div>
-      <Petal className="mmenu__petal" size={40} />
     </div>
   )
 }
@@ -248,6 +250,7 @@ export function Footer() {
   const go = useSection()
   return (
     <footer className="ftr2">
+      <WaveDivider className="ftr2__wave" />
       <div className="wrap ftr2__grid">
         <div className="ftr2__brand">
           <Logo />
@@ -255,8 +258,9 @@ export function Footer() {
         </div>
         <nav className="ftr2__col" aria-label="Productos">
           <p className="ftr2__h">Productos</p>
-          <Link to={silk.route} className="ulink">Funda de seda natural</Link>
-          <Link to={smud.route} className="ulink">SMUD · Borrador de vello</Link>
+          {products.map((p) => (
+            <Link key={p.id} to={p.route} className="ulink">{p.title}</Link>
+          ))}
         </nav>
         <nav className="ftr2__col" aria-label="MUJO">
           <p className="ftr2__h">MUJO</p>
@@ -358,7 +362,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <>
       <div className={`curtain ${leaving ? 'is-in' : ''}`} aria-hidden="true">
-        <Seal size={30} />
+        <SakuraMark size={30} className="curtain__mark" />
       </div>
       <div ref={ref} key={path}>
         {children}

@@ -228,7 +228,7 @@ export function Img({
         decoding="async"
         fetchPriority={priority ? 'high' : undefined}
         sizes={sizes}
-        className={image.cutout ? `${className} is-cutout`.trim() : className}
+        className={[className, image.cutout && 'is-cutout', image.anchor === 'bottom' && 'is-anchored'].filter(Boolean).join(' ')}
         style={style}
         draggable={false}
       />

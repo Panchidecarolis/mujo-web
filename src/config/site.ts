@@ -7,9 +7,9 @@ export const site = {
   kanji: '無常',
   romaji: 'Mujō',
   claim: 'Esencia · Simple · Presente',
-  tagline: 'La suavidad de lo cotidiano.',
+  tagline: 'La belleza de lo efímero.',
   description:
-    'MUJO: rituales de descanso y cuidado personal. Fundas de almohada de seda natural de 22 momme y SMUD, el borrador de vello de cristal. Consultas por WhatsApp.',
+    'MUJO: descanso y cuidado personal con inspiración japonesa. Funda de almohada de seda natural de 22 momme y Sakura, borrador de vello de cristal. Consultas por WhatsApp.',
   /** Dominio definitivo: pendiente. Se usa para canonical, sitemap y Open Graph. */
   url: 'https://mujo.com.ar',
   urlPending: true,

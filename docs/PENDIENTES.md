@@ -1,42 +1,30 @@
-# Pendientes antes de publicar
+# Decisiones y pendientes (tercera iteración, 08/12/2026)
 
-## Datos comerciales a confirmar con MUJO
+## Definitivo (decidido por el cliente)
 
-| Dato | Estado en el sitio | Dónde se edita |
+- Producto 2: **Sakura**, borrador de vello de cristal. Sin marca de terceros en la web.
+- Paleta: rosa Dior #D6A9B0, rosa sakura #F2DFE2, marfil #F8F3EB (dominantes); verde agua #819C99 y terracota koi #B96C52 como acentos; grafito #302D2B.
+- Sistema gráfico: carpas koi, sakura de cinco pétalos y ondas, como recurso secundario. El logotipo MUJO sigue siendo la identidad principal.
+- Home en cuatro bloques: hero de marca con estanque animado · filosofía · productos · contacto.
+- Navegación: Nuestra esencia / Productos / Contacto.
+- Sin carrito, pagos ni login. Consultas por WhatsApp +54 9 2914 44-0014 con mensaje por producto y color.
+
+## A validar con el cliente
+
+| Tema | Hoy en la web | Dónde se cambia |
 |---|---|---|
-| Seda: 100 % seda natural, 22 momme, 51 × 76 cm | Mostrado, tomado de las piezas comerciales | `src/data/products.ts` |
-| Seda: colores Rosa Dior, Beige, Gris, Negro | Mostrado, tomado de las piezas comerciales | `src/data/products.ts` |
-| Seda: tipo de cierre, composición del hilo, origen | «A confirmar» | `silk.specs` |
-| Seda: instrucciones de lavado y cuidado | Sugerencia general marcada como pendiente | `silk.care` |
-| **SMUD: ¿las unidades que vende MUJO son SMUD oficial?** | El empaque del video dice «Crystal Hair Removal» (marca «SAKURA.», Made in China) y no muestra la marca SMUD | Confirmar antes de usar la marca SMUD |
-| SMUD: colores y nombres oficiales | Se muestran Lavanda, Negro y Rosa (lo que se ve en el video). La web oficial lista Original, Black, Pink y Teal | `smud.variants` |
-| SMUD: autorización de uso de la marca y relación comercial | No se afirma ninguna relación. Texto neutro en FAQ | `src/data/content.ts` |
-| SMUD: medidas y peso | «A confirmar» | `smud.specs` |
-| SMUD: zonas de uso | Brazos y piernas, sin rostro ni axilas, según la FAQ oficial (la descripción oficial también menciona axilas: contradicción en la fuente) | `smud.faq` |
-| Precios | No se muestran: «Consultar por WhatsApp» | `site.commerce.showPrices` |
-| Envíos y cobertura | «Coordinamos por WhatsApp», marcado como pendiente | FAQ |
-| Instagram | No se muestra (`null`) | `site.instagram` |
-| Email | No se muestra (`null`) | `site.email` |
-| Dominio | `mujo.com.ar` provisorio | `site.url`, `robots.txt`, `sitemap.xml` |
-| Logotipo vectorial oficial | Reconstrucción tipográfica provisional | `components/Brand.tsx` |
-| Información legal (razón social, CUIT, defensa del consumidor) | No incluida | Footer |
+| Colores de Sakura | Lavanda, Negro, Rosa (los de las portadas) | `src/data/products.ts` → `sakura.variants` |
+| Medidas, peso y materiales de Sakura | «A confirmar» en especificaciones | `sakura.specs` |
+| Modo de uso y zonas recomendadas de Sakura | «Te lo compartimos por WhatsApp» | `sakura.usage` / `sakura.faq` |
+| Vista del cristal de Sakura | Cuadro de video ampliado (calidad limitada) | `images/sakura/*-cristal.webp` |
+| Datos de la funda (cierre, origen, cuidados) | «A confirmar» | `silk.specs`, `silk.care` |
+| Copy de la filosofía | Versión condensada del texto guía | `src/pages/Home.tsx` → `Philosophy` |
+| Logotipo | Reconstrucción tipográfica | `src/components/Brand.tsx` |
+| Dominio | mujo.com.ar (supuesto) | `src/config/site.ts`, `public/sitemap.xml` |
+| Envíos, Instagram, email | No se muestran | `src/config/site.ts` |
 
-## Recursos a reemplazar
+## Material que mejora la web
 
-| Recurso | Origen | Problema | Reemplazo |
-|---|---|---|---|
-| `images/silk/stack-cuatro-colores.webp` | Flyer del cliente (recortado, se borraron los nombres de color) | 793 px de ancho, render tipo IA | Foto real de las 4 fundas apiladas |
-| `images/silk/funda-{color}.webp` | Flyer de variantes (recortado y ampliado 2×) | Origen de ~380 px: se ve suave en pantallas retina | Packshot profesional por color |
-| `images/silk/ambiente-beige.webp`, `detalle-pliegue.webp` | Flyer «Funda de almohada» | 853 px, incluye flores de cerezo del render | Foto de ambiente y macro textil |
-| `images/smud/*.webp` | Fotogramas del video de WhatsApp del cliente | 848 × 480, fondo de goma espuma gris | Packshot sobre fondo mineral, fotos de uso |
-| `videos/smud-*.mp4` | Recortes del video del cliente | 480p | Video de uso grabado en vertical y horizontal |
-| `brand/og.jpg` | Composición propia con la foto del flyer | Hereda la calidad del flyer | Regenerar con foto definitiva |
-| Superficie de seda animada | Generativa (código) | Es una ilustración, no una foto | Puede quedar como recurso de marca |
-
-No se usaron imágenes ni videos de trysmud.com (ver `FUENTES.md`).
-
-## Iteración 2
-- Confirmar que la variante oficial «Original» de SMUD corresponde al color lavanda que vende MUJO, y si se suma Teal.
-- Autorización de SMUD para usar sus imágenes oficiales (hoy se cargan desde su CDN y la ficha lo aclara al pie).
-- Descargar esas imágenes al repo cuando haya autorización: el entorno de trabajo no tiene acceso a la CDN de Shopify, así que no pude revisarlas visualmente.
-- Las fundas son reconstrucciones de flyers (mejoradas con IA). Lo ideal sigue siendo fotografía de producto real sobre fondo neutro.
+- Fotos de estudio de Sakura: cara de cristal y carcasa por color, y el empaque «Sakura».
+- Logotipo MUJO en vector.
+- Fotos reales de la funda por color (ver `FOTOGRAFIA.md`).

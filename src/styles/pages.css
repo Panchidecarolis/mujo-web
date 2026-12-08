@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ficha de producto v2 + header/menú/footer simplificados
+   Ficha de producto + header/menú/footer (v3: paleta rosa Dior y marfil)
    ========================================================================== */
 
 /* ---------- Ficha ---------- */
@@ -538,17 +538,33 @@
   }
 }
 
-/* SMUD: hasta tener los PNG sin fondo, la superficie toma el gris claro de las fotos oficiales */
-:root {
-  --smud-bg: #eceded;
+/* Recortes que nacen en el borde inferior (mano sosteniendo el producto) */
+.pg2__layer img.is-anchored,
+.pd-next__img img.is-anchored,
+.mega2__img img.is-anchored,
+.mmenu__thumb img.is-anchored {
+  padding: 6% 0 0;
+  object-position: 50% 100%;
 }
-.pc--cuidado .pc__stage,
-.pd--cuidado .pg2__stage,
-.pd--cuidado .pg2__thumb,
-.mega2__card--cuidado .mega2__img {
-  background: var(--smud-bg);
+.pg2__thumb img.is-anchored {
+  object-position: 50% 100%;
 }
-.pc--cuidado .pc__shot img,
-.pd--cuidado .pg2__layer img {
-  padding: 0;
+
+.pd__sub {
+  margin-top: -8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  color: var(--ink-soft);
+}
+
+/* Footer: onda con flor como remate */
+.ftr2 {
+  position: relative;
+}
+.ftr2__wave {
+  display: block;
+  width: 150px;
+  margin: 0 auto clamp(28px, 3vw, 44px);
+  color: var(--c-dior);
 }

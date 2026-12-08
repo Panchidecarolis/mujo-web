@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import type { Product } from '@/data/types'
+import type { Product, ProductImage } from '@/data/types'
 import { getVariant } from '@/data/products'
 import { Link } from '@/lib/router'
 import { Img } from './ui'
+import { SakuraMark } from './Koi'
 
 /**
  * Tarjeta de producto de la home.
  * - Las fotos de todas las variantes viven apiladas sobre el mismo lienzo: cambiar de color
  *   es un crossfade, sin saltos de layout ni de escala.
+ * - Al pasar el mouse, la foto cambia por una segunda vista (`hover` o la segunda imagen de la variante).
  */
-export function ProductCard({ product, className = '' }: { product: Product; className?: string }) {
+export function ProductCard({ product, hover, className = '' }: { product: Product; hover?: ProductImage; className?: string }) {
   const [vid, setVid] = useState(product.defaultVariant)
   const v = getVariant(product, vid)
 
@@ -21,14 +23,27 @@ export function ProductCard({ product, className = '' }: { product: Product; cla
         to={product.route}
         state={{ color: v.id }}
         className="pc__stage"
-        data-cursor="Ver producto"
         aria-label={`${product.name}, color ${v.name}. Ver producto`}
       >
-        {product.variants.map((x) => (
-          <span key={x.id} className={`pc__shot ${x.id === vid ? 'is-on' : ''}`} aria-hidden={x.id !== vid}>
-            <Img image={x.images[0]} sizes="(max-width: 767px) 92vw, 46vw" className={x.images[0].blend ? 'is-blend' : ''} />
-          </span>
-        ))}
+        <span className="pc__bloom" aria-hidden="true">
+          <SakuraMark size={22} />
+        </span>
+        {product.variants.map((x) => {
+          const second = x.images[1]
+          const alt = hover ?? (second && !second.provisional ? second : undefined)
+          return (
+            <span key={x.id} className={`pc__shot ${x.id === vid ? 'is-on' : ''} ${alt ? 'has-alt' : ''}`} aria-hidden={x.id !== vid}>
+              <span className="pc__main">
+                <Img image={x.images[0]} sizes="(max-width: 767px) 92vw, 46vw" />
+              </span>
+              {alt && x.id === vid && (
+                <span className="pc__alt">
+                  <Img image={alt} sizes="(max-width: 767px) 92vw, 46vw" />
+                </span>
+              )}
+            </span>
+          )
+        })}
       </Link>
 
       <div className="pc__body">
@@ -36,7 +51,7 @@ export function ProductCard({ product, className = '' }: { product: Product; cla
           <p className="pc__line">{product.line}</p>
           <h3 className="pc__name">
             <Link to={product.route} state={{ color: v.id }}>
-              {product.shortName === 'SMUD' ? 'Borrador de vello' : 'Funda de seda natural'}
+              {product.title}
             </Link>
           </h3>
           <p className="pc__sum">{product.summary}</p>

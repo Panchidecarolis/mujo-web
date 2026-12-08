@@ -3,32 +3,37 @@
    Cambiar aquí la identidad después de la devolución del cliente.
    ========================================================================== */
 :root {
-  /* Color · base */
-  --c-ivory: #f7f3ed;          /* marfil cálido: fondo dominante */
-  --c-silk: #fdfbf7;           /* blanco seda */
-  --c-beige: #e8ded2;          /* beige natural */
-  --c-sakura: #e5c0be;         /* rosa sakura: acento de la colección seda */
-  --c-powder: #c9a09e;         /* rosa empolvado */
-  --c-taupe: #a89a8d;          /* taupe: sólo decorativo (contraste bajo) */
-  --c-graphite: #343230;       /* grafito cálido */
-  --c-ink: #222220;            /* negro tinta */
-  --c-seal: #a65350;           /* rojo sello */
-  /* Color · universo SMUD (mineral) */
-  --c-stone: #dedbd5;
-  --c-mist: #eceae5;
-  --c-slate: #6f706c;
+  /* Color · paleta MUJO v3 (referencia del cliente: rosa Dior, sakura, koi) */
+  --c-dior: #d6a9b0;           /* rosa Dior: identidad */
+  --c-dior-deep: #b9838c;      /* rosa Dior profundo: detalles y trazos */
+  --c-blush: #f2dfe2;          /* rosa sakura claro: fondos */
+  --c-ivory: #f8f3eb;          /* marfil cálido: fondo dominante */
+  --c-jade: #819c99;           /* verde agua desaturado: acento secundario (ondas) */
+  --c-koi: #b96c52;            /* terracota koi: acento secundario */
+  --c-graphite: #302d2b;       /* grafito */
+  /* alias de versiones anteriores */
+  --c-silk: #fcf9f4;
+  --c-beige: #eee3da;
+  --c-sakura: var(--c-dior);
+  --c-powder: var(--c-dior-deep);
+  --c-taupe: #a89a8d;
+  --c-ink: #2a2725;
+  --c-seal: var(--c-koi);
+  --c-stone: #e7dcd8;
+  --c-mist: #f1ebe6;
+  --c-slate: #6f6a67;
   --c-clay: #b9afa3;
 
   /* Color · roles */
   --bg: var(--c-ivory);
   --bg-raised: var(--c-silk);
   --ink: var(--c-ink);
-  --ink-soft: #5c5650;         /* texto secundario: 6.6:1 sobre marfil */
-  --ink-faint: #85796e;        /* metadatos: 4.1:1, sólo textos ≥ 14px */
+  --ink-soft: #5a524e;         /* texto secundario: ≥ 6:1 sobre marfil y rosa claro */
+  --ink-faint: #7a6d68;        /* metadatos: 4.1:1, sólo textos ≥ 14px */
   --line: rgba(34, 34, 32, 0.14);
   --line-strong: rgba(34, 34, 32, 0.32);
   --accent: var(--c-seal);
-  --focus: #8a3f3c;
+  --focus: #9a5541;
 
   /* Tipografía */
   --font-serif: 'Cormorant Garamond', 'Cormorant', 'Times New Roman', serif;

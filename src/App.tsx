@@ -3,7 +3,7 @@ import { RouterProvider, useRouter } from '@/lib/router'
 import { ScrollTrigger } from '@/lib/motion'
 import { Cursor, FloatingContact, Footer, Header, PageTransition } from '@/components/Layout'
 import { HomePage, NotFoundPage } from '@/pages/Home'
-import { SilkProductPage, SmudProductPage } from '@/pages/ProductPage'
+import { SakuraProductPage, SilkProductPage } from '@/pages/ProductPage'
 
 function Routes() {
   const { path } = useRouter()
@@ -18,8 +18,8 @@ function Routes() {
       return <HomePage />
     case '/productos/funda-de-seda':
       return <SilkProductPage />
-    case '/productos/smud-borrador-de-vello':
-      return <SmudProductPage />
+    case '/productos/sakura':
+      return <SakuraProductPage />
     // Rutas de la primera versión: ahora son secciones de la home.
     case '/colecciones':
     case '/colecciones/descanso':

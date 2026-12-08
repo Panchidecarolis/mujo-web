@@ -9,7 +9,7 @@ const img = (
 ): ProductImage => ({ src, alt, width, height, source: 'cliente', provisional: true, ...extra })
 
 /* ------------------------------------------------------------------ */
-/* MUJO Silk — Ritual de descanso                                      */
+/* MUJO — Funda de almohada de seda natural                            */
 /* ------------------------------------------------------------------ */
 
 const silkStack = img(
@@ -45,7 +45,8 @@ export const silk: Product = {
   category: 'Ritual de descanso',
   tagline: 'Descansá en seda. Despertá diferente.',
   summary: 'Funda de almohada de 100 % seda natural, 22 momme.',
-  line: 'MUJO Silk',
+  line: 'Descanso',
+  title: 'Funda de seda natural',
   description:
     'Seda natural de 22 momme, de tacto liso y brillo sereno, en medida estándar de 51 × 76 cm.',
   longDescription: [
@@ -168,147 +169,131 @@ export const silk: Product = {
 }
 
 /* ------------------------------------------------------------------ */
-/* SMUD — Ritual de cuidado                                            */
+/* Sakura — dispositivo de cuidado personal                            */
+/* Fotos: cuadros de los videos del cliente, ampliados y recortados.    */
+/* Reemplazables por fotografía de estudio sin tocar los componentes.   */
 /* ------------------------------------------------------------------ */
 
+const skHand = (color: string, label: string) =>
+  img(`images/sakura/sakura-${color}-mano.webp`, `Dispositivo Sakura color ${label}, sostenido en la mano`, 1000, 1000, {
+    cutout: true,
+    provisional: false,
+    anchor: 'bottom',
+  })
+const skGlass = (color: string, label: string) =>
+  img(`images/sakura/sakura-${color}-cristal.webp`, `Dispositivo Sakura color ${label}, vista de la superficie de cristal`, 800, 1120, {
+    cutout: true,
+    provisional: true,
+  })
 
-export const smud: Product = {
-  id: 'smud-borrador-vello',
-  slug: 'smud-borrador-de-vello',
-  route: '/productos/smud-borrador-de-vello',
-  name: 'SMUD · Borrador de vello',
-  shortName: 'SMUD',
-  brand: 'SMUD',
+export const sakura: Product = {
+  id: 'sakura-cristal',
+  slug: 'sakura',
+  route: '/productos/sakura',
+  name: 'Sakura · Borrador de vello de cristal',
+  shortName: 'Sakura',
+  brand: 'Sakura',
   collection: 'cuidado',
-  category: 'Ritual de cuidado',
-  tagline: 'Piel suave, sin cuchillas ni baterías.',
-  summary: 'Borrador de vello de cristal, reutilizable y sin baterías.',
-  line: 'SMUD',
+  category: 'Cuidado personal',
+  tagline: 'Cuidado personal, simple y manual.',
+  summary: 'Borrador de vello de cristal, de uso manual.',
+  line: 'Cuidado personal',
+  title: 'Sakura',
   description:
-    'Un borrador de vello de cristal, reutilizable, que actúa por fricción con movimientos circulares suaves. Sin cuchillas, sin baterías, sin cremas.',
+    'Un dispositivo de uso manual con superficie de cristal texturado y una carcasa de forma orgánica que se acomoda a la mano.',
   longDescription: [
-    'SMUD es una herramienta de cuidado corporal con una superficie de cristal texturado. Al deslizarla en círculos suaves sobre la piel, el vello se retira por fricción, sin cortes y sin tirones desde la raíz.',
-    'No necesita batería ni enchufe y se puede usar en la ducha. Su forma redondeada se acomoda a la mano para un gesto preciso y liviano.',
+    'Sakura es un borrador de vello de cristal: una pieza de uso manual con una cara de cristal texturado y una carcasa redondeada que se toma con comodidad.',
+    'Te contamos por WhatsApp cómo se usa, los colores disponibles y todo lo que necesites saber antes de elegirlo.',
   ],
   variants: [
     {
       id: 'lavanda',
       name: 'Lavanda',
       swatch: '#A994CF',
-      ambient: '#E7E3EA',
-      ambientInk: '#262428',
+      ambient: '#F2DFE2',
+      ambientInk: '#302D2B',
       availability: 'consultar',
-      note: 'Color observado en el material del cliente; confirmar denominación oficial.',
-      images: [
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/1_ed42affb-349d-43f1-8eb2-feddb84c6ac1.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-      ],
-      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/8.jpg?v=1777895870&width=1400', 'Borrador de vello SMUD color original', 1400, 1400, { source: 'oficial-smud', provisional: false }),
+      images: [skHand('lavanda', 'lavanda'), skGlass('lavanda', 'lavanda')],
     },
     {
       id: 'negro',
       name: 'Negro',
       swatch: '#2A2A2C',
-      ambient: '#DEDCD8',
-      ambientInk: '#232220',
+      ambient: '#F2DFE2',
+      ambientInk: '#302D2B',
       availability: 'consultar',
-      images: [
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/77.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-      ],
-      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/80.png?v=1781110646&width=1400', 'Borrador de vello SMUD negro', 1400, 1400, { source: 'oficial-smud', provisional: false }),
+      images: [skHand('negro', 'negro'), skGlass('negro', 'negro')],
     },
     {
       id: 'rosa',
       name: 'Rosa',
-      swatch: '#DB8E9B',
-      ambient: '#EEDFDD',
-      ambientInk: '#2B2324',
+      swatch: '#E59AA6',
+      ambient: '#F2DFE2',
+      ambientInk: '#302D2B',
       availability: 'consultar',
-      images: [
-        img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/70.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-smud', provisional: false }),
-      ],
-      hoverImage: img('https://cdn.shopify.com/s/files/1/0644/8503/1990/files/72.png?v=1780928038&width=1400', 'Borrador de vello SMUD rosa', 1400, 1400, { source: 'oficial-smud', provisional: false }),
+      images: [skHand('rosa', 'rosa'), skGlass('rosa', 'rosa')],
     },
   ],
-  defaultVariant: 'lavanda',
+  defaultVariant: 'rosa',
   gallery: [],
   videos: [],
   specs: [
-    { label: 'Tipo', value: 'Borrador de vello por fricción' },
+    { label: 'Tipo', value: 'Borrador de vello de cristal, de uso manual' },
     { label: 'Superficie', value: 'Cristal texturado' },
-    { label: 'Energía', value: 'No usa baterías ni carga' },
-    { label: 'Uso', value: 'En seco o en la ducha' },
-    { label: 'Reutilizable', value: 'Sí. Vida útil estimada por la marca: 1 a 3 años, según el uso' },
-    { label: 'Colores', value: 'Lavanda, Negro, Rosa', pending: true },
+    { label: 'Colores', value: 'Lavanda, Negro, Rosa' },
     { label: 'Medidas y peso', value: 'A confirmar', pending: true },
+    { label: 'Materiales de la carcasa', value: 'A confirmar', pending: true },
   ],
-  benefits: [
-    { title: 'Sin cuchillas', text: 'Actúa por fricción sobre el vello, sin cortes.' },
-    { title: 'Sin baterías', text: 'No necesita carga ni enchufe. Siempre lista.' },
-    { title: 'Reutilizable', text: 'Una sola herramienta para un uso prolongado.' },
-    { title: 'En la ducha o en seco', text: 'Resiste el agua y se limpia con facilidad.' },
-  ],
-  usage: [
-    { title: 'Piel limpia y seca', text: 'La primera vez, probá en seco y en la ducha para encontrar tu manera.' },
-    { title: 'Círculos suaves', text: 'Deslizá con movimientos circulares y presión leve. Aumentala sólo si hace falta.' },
-    { title: 'Unos segundos por zona', text: 'Alrededor de diez segundos por área son suficientes.' },
-    { title: 'Hidratá', text: 'Terminá con una crema o emulsión hidratante.' },
-  ],
+  benefits: [],
+  usage: [],
   faq: [
     {
-      q: '¿Cómo funciona?',
-      a: 'La superficie de cristal texturado retira el vello por fricción cuando se desliza con movimientos circulares sobre la piel. No corta ni arranca el vello desde la raíz.',
+      q: '¿Cómo se usa?',
+      a: 'Te compartimos el modo de uso completo por WhatsApp, junto con las recomendaciones para cada zona.',
+      pending: true,
     },
     {
-      q: '¿En qué zonas se puede usar?',
-      a: 'Según la información oficial de SMUD, está pensado para zonas como brazos y piernas. La marca no lo recomienda para rostro ni axilas.',
-    },
-    {
-      q: '¿Con qué frecuencia?',
-      a: 'La marca sugiere entre 2 y 4 usos por semana. Si tenés piel sensible, empezá por brazos o piernas y observá cómo responde tu piel.',
-    },
-    {
-      q: '¿Puedo usarlo si tengo la piel sensible?',
-      a: 'Puede aparecer una leve irritación las primeras veces. Si tenés rosácea o piel muy sensible, consultá antes con un profesional de la salud.',
+      q: '¿Qué colores hay?',
+      a: 'Hoy lo tenemos en lavanda, negro y rosa. Consultanos por disponibilidad de cada color.',
     },
     {
       q: '¿Cómo lo consigo?',
-      a: 'Escribinos por WhatsApp indicando el color que te interesa y te respondemos con precio y disponibilidad.',
+      a: 'Escribinos por WhatsApp indicando el color que te interesa y te respondemos con precio, stock y envío.',
     },
   ],
   availability: 'consultar',
   status: 'published',
-  inquiryName: 'el borrador de vello SMUD',
+  inquiryName: 'el borrador de vello de cristal Sakura',
   seo: {
-    title: 'SMUD · Borrador de vello de cristal',
+    title: 'Sakura · Borrador de vello de cristal',
     description:
-      'SMUD, el borrador de vello de cristal reutilizable: sin cuchillas, sin baterías, en seco o en la ducha. Colores lavanda, negro y rosa. Consultá por WhatsApp.',
+      'Sakura, borrador de vello de cristal de uso manual, en lavanda, negro y rosa. Consultá precio y disponibilidad por WhatsApp.',
   },
   pendingNotes: [
-    'Confirmar colores y su denominación oficial (la web de SMUD lista Original, Black, Pink y Teal; el video muestra lavanda, negro y rosa).',
-    'Características y modo de uso tomados de trysmud.com (consultado el 08/12/2026).',
+    'Confirmar colores definitivos, medidas, peso y materiales con el cliente.',
+    'Confirmar modo de uso y zonas recomendadas (tomarlos del folleto del envase).',
+    'Portadas por color: imágenes del cliente (08/12). Vista del cristal: cuadros de los videos del cliente ampliados, provisorios.',
   ],
 }
 
-export const products: Product[] = [silk, smud]
+export const products: Product[] = [silk, sakura]
 
 export const collections: Collection[] = [
   {
     id: 'descanso',
-    route: '/colecciones/descanso',
-    name: 'MUJO Silk',
-    ritual: 'Ritual de descanso',
-    intro:
-      'Seda natural para el momento más silencioso del día. Fundas de 22 momme en cuatro colores serenos.',
+    route: '/productos/funda-de-seda',
+    name: 'Descanso',
+    ritual: 'Descanso',
+    intro: 'Fundas de seda natural de 22 momme en cuatro colores.',
     mood: 'Seda, luz cálida, pliegues naturales.',
   },
   {
     id: 'cuidado',
-    route: '/colecciones/cuidado',
-    name: 'SMUD',
-    ritual: 'Ritual de cuidado',
-    intro:
-      'Herramientas simples para cuidar la piel en casa. SMUD, el borrador de vello de cristal, reutilizable y sin baterías.',
-    mood: 'Piel, minerales, luz natural.',
+    route: '/productos/sakura',
+    name: 'Cuidado personal',
+    ritual: 'Cuidado personal',
+    intro: 'Sakura, borrador de vello de cristal de uso manual.',
+    mood: 'Piel, luz natural.',
   },
 ]
 

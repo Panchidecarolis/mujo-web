@@ -396,7 +396,7 @@
   transform: none;
   transition: opacity var(--dur-3) var(--ease-silk) 120ms, transform var(--dur-4) var(--ease-expo) 120ms;
 }
-.mega.is-open .mega__card--smud {
+.mega.is-open .mega__card + .mega__card {
   transition-delay: 200ms;
 }
 .mega__card.is-dim {
@@ -754,7 +754,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--c-ivory);
+  background: radial-gradient(60% 60% at 50% 50%, var(--c-ivory), var(--c-blush));
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -765,15 +765,37 @@
   clip-path: inset(0 0 0 0);
   pointer-events: auto;
 }
-.curtain .seal {
+.curtain__mark {
+  color: var(--c-dior);
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.4s var(--ease-expo);
+  transform: rotate(-72deg) scale(0.6);
+  transition: opacity 0.3s, transform 0.6s var(--ease-expo);
 }
-.curtain.is-in .seal {
+.curtain.is-in .curtain__mark {
   opacity: 1;
   transform: none;
-  transition-delay: 0.12s;
+  transition-delay: 0.1s;
+}
+
+/* Botón con detalle de sakura: un pétalo aparece al pasar el mouse */
+.btn--sakura::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 18px;
+  width: 12px;
+  height: 13px;
+  background: var(--c-dior);
+  clip-path: path('M6 13C3.8 12.2 1 9.4 1.6 5.4C2 3 3.6 1.4 5 1.7L6 3L7 1.7C8.4 1.4 10 3 10.4 5.4C11 9.4 8.2 12.2 6 13Z');
+  opacity: 0;
+  transform: translateY(6px) rotate(-30deg);
+  transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-expo);
+  pointer-events: none;
+}
+.btn--sakura:hover::after,
+.btn--sakura:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0) rotate(12deg);
 }
 
 /* ---------- Imágenes y video ---------- */

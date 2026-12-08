@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Product, ProductImage } from '@/data/types'
-import { getVariant, silk, smud } from '@/data/products'
+import { getVariant, sakura, silk } from '@/data/products'
 import { Link, useRouter } from '@/lib/router'
 import { useSeo } from '@/lib/seo'
 import { whatsappLink } from '@/lib/whatsapp'
@@ -33,7 +33,7 @@ function ProductLayout({ product }: { product: Product }) {
 
   // Primera foto de cada variante (para el crossfade) + fotos extra del producto.
   const extras = useMemo<ProductImage[]>(() => [...v.images.slice(1), ...product.gallery], [v, product])
-  const other = isSilk ? smud : silk
+  const other = isSilk ? sakura : silk
 
   return (
     <>
@@ -52,8 +52,9 @@ function ProductLayout({ product }: { product: Product }) {
               </nav>
               <p className="pd__line">{product.line}</p>
               <h1 id="pd-title" className="pd__title serif">
-                {isSilk ? 'Funda de almohada de seda natural' : 'Borrador de vello de cristal'}
+                {isSilk ? 'Funda de almohada de seda natural' : 'Sakura'}
               </h1>
+              {!isSilk && <p className="pd__sub">Borrador de vello de cristal, de uso manual</p>}
               <p className="pd__desc">{product.description}</p>
 
               <ColorSelector variants={product.variants} value={vid} onChange={setVid} />
@@ -112,7 +113,9 @@ function ProductLayout({ product }: { product: Product }) {
                       }
                     : {
                         title: 'Modo de uso',
-                        content: (
+                        content: !product.usage?.length ? (
+                          <p>Te compartimos el modo de uso completo por WhatsApp, junto con las recomendaciones del fabricante.</p>
+                        ) : (
                           <ol className="bullets bullets--num">
                             {(product.usage ?? []).map((u) => (
                               <li key={u.title}>
@@ -149,7 +152,7 @@ function ProductLayout({ product }: { product: Product }) {
           </span>
           <span className="pd-next__text">
             <span className="pd-next__k">También en MUJO</span>
-            <span className="pd-next__name serif">{other.brand === 'MUJO' ? 'Funda de seda natural' : 'SMUD · Borrador de vello'}</span>
+            <span className="pd-next__name serif">{other.title}</span>
           </span>
           <ArrowUpRight className="pd-next__arrow" size={22} strokeWidth={1.2} aria-hidden="true" />
         </Link>
@@ -173,6 +176,6 @@ export function SilkProductPage() {
   return <ProductLayout product={silk} />
 }
 
-export function SmudProductPage() {
-  return <ProductLayout product={smud} />
+export function SakuraProductPage() {
+  return <ProductLayout product={sakura} />
 }

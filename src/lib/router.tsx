@@ -13,7 +13,7 @@ export const routes = [
   { path: '/colecciones/descanso', hash: 'ritual-de-descanso' },
   { path: '/colecciones/cuidado', hash: 'ritual-de-cuidado' },
   { path: '/productos/funda-de-seda', hash: 'funda-de-seda' },
-  { path: '/productos/smud-borrador-de-vello', hash: 'smud-borrador-de-vello' },
+  { path: '/productos/sakura', hash: 'sakura' },
   { path: '/esencia', hash: 'esencia' },
   { path: '/contacto', hash: 'contacto' },
   { path: '/preguntas-frecuentes', hash: 'preguntas-frecuentes' },

@@ -1,17 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { silk, smud } from '@/data/products'
+import { sakura, silk } from '@/data/products'
 import { Link, useRouter, useSection } from '@/lib/router'
 import { useSeo } from '@/lib/seo'
-import { gsap, prefersReducedMotion } from '@/lib/motion'
+import { gsap, ScrollTrigger, prefersReducedMotion } from '@/lib/motion'
 import { site } from '@/config/site'
 import { whatsappLink } from '@/lib/whatsapp'
 import { ProductCard } from '@/components/ProductCard'
-import { Img, WhatsAppCTA } from '@/components/ui'
-import { Seal } from '@/components/Brand'
+import { WhatsAppCTA } from '@/components/ui'
+import { Logo } from '@/components/Brand'
+import { Blossom, KoiLine, KoiPond, LoosePetal, SakuraMark, WaveDivider } from '@/components/Koi'
 
 /**
- * Home en cinco bloques: hero · los dos productos · esencia · diferenciales · contacto.
+ * Home en cuatro bloques: hero de marca · filosofía · productos · contacto.
  * `section` permite llegar a un bloque desde el menú o desde rutas antiguas.
  */
 export function HomePage({ section }: { section?: string }) {
@@ -30,17 +31,25 @@ export function HomePage({ section }: { section?: string }) {
   return (
     <>
       <Hero />
+      <Philosophy />
       <Products />
-      <Essence />
-      <Values />
       <ContactBand />
     </>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* 01 · Hero                                                           */
+/* 01 · Hero de marca                                                  */
 /* ------------------------------------------------------------------ */
+const PETALS = [
+  { left: '8%', delay: -2, dur: 19, size: 13 },
+  { left: '22%', delay: -11, dur: 23, size: 10 },
+  { left: '41%', delay: -6, dur: 21, size: 12 },
+  { left: '58%', delay: -15, dur: 26, size: 9 },
+  { left: '76%', delay: -4, dur: 22, size: 14 },
+  { left: '91%', delay: -9, dur: 25, size: 10 },
+]
+
 function Hero() {
   const ref = useRef<HTMLElement>(null)
   const go = useSection()
@@ -49,43 +58,40 @@ function Hero() {
     const el = ref.current
     if (!el || prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      gsap.from('[data-in]', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06 })
-      gsap.from('.hero2__stack', { y: 40, opacity: 0, scale: 0.97, duration: 1.4, ease: 'expo.out', delay: 0.1 })
+      gsap.from('[data-in]', { y: 22, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, delay: 0.05 })
+      gsap.from('.hero3__pond', { opacity: 0, scale: 0.94, rotate: -8, duration: 1.8, ease: 'expo.out' })
     }, el)
-    // la pila de fundas responde levemente al cursor
-    const stack = el.querySelector<HTMLElement>('.hero2__stack')
-    const xTo = stack && gsap.quickTo(stack, 'x', { duration: 1.2, ease: 'power3.out' })
-    const yTo = stack && gsap.quickTo(stack, 'y', { duration: 1.2, ease: 'power3.out' })
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || !xTo || !yTo) return
-      xTo((e.clientX / window.innerWidth - 0.5) * -18)
-      yTo((e.clientY / window.innerHeight - 0.5) * -12)
-    }
-    window.addEventListener('pointermove', move, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', move)
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={ref} className="hero2" aria-labelledby="hero-title">
-      <div className="wrap hero2__grid">
-        <div className="hero2__text">
-          <p className="hero2__kicker" data-in>
-            Descanso y cuidado personal
+    <section ref={ref} className="hero3" aria-labelledby="hero-title">
+      <div className="hero3__petals" aria-hidden="true">
+        {PETALS.map((p, i) => (
+          <span key={i} className="hero3__petal" style={{ left: p.left, animationDelay: `${p.delay}s`, animationDuration: `${p.dur}s` }}>
+            <LoosePetal size={p.size} />
+          </span>
+        ))}
+      </div>
+      <div className="wrap hero3__grid">
+        <div className="hero3__text">
+          <p className="hero3__kicker" data-in>
+            <span lang="ja">無常</span>
+            <span className="hero3__sep" aria-hidden="true" />
+            Mujō
           </p>
-          <h1 id="hero-title" className="hero2__title serif" data-in>
-            La suavidad <br />
-            de lo cotidiano.
+          <h1 id="hero-title" className="hero3__brand" data-in>
+            <Logo />
+            <span className="visually-hidden"> · </span>
+            <span className="hero3__title serif">La belleza de lo efímero.</span>
           </h1>
-          <p className="hero2__lead" data-in>
-            Fundas de seda natural y un borrador de vello de cristal. Dos productos, elegidos con criterio.
+          <p className="hero3__claim" data-in>
+            Esencia <SakuraMark size={9} /> Simple <SakuraMark size={9} /> Presente
           </p>
-          <div className="hero2__ctas" data-in>
-            <button type="button" className="btn btn--solid" onClick={() => go('productos')}>
+          <div className="hero3__ctas" data-in>
+            <button type="button" className="btn btn--solid btn--sakura" onClick={() => go('productos')}>
               <span className="btn__label">
-                <span className="btn__text">Descubrir productos</span>
+                <span className="btn__text">Descubrir nuestros productos</span>
               </span>
               <span className="btn__icon" aria-hidden="true">
                 <ArrowDown size={16} strokeWidth={1.4} />
@@ -93,45 +99,111 @@ function Hero() {
               </span>
             </button>
           </div>
-          <ol className="hero2__index" data-in aria-label="Productos">
-            <li>
-              <Link to={silk.route}>
-                <span className="hero2__n">01</span> Funda de seda natural
-              </Link>
-            </li>
-            <li>
-              <Link to={smud.route}>
-                <span className="hero2__n">02</span> Borrador de vello SMUD
-              </Link>
-            </li>
-          </ol>
         </div>
-        <Link to={silk.route} className="hero2__media" data-cursor="Ver fundas" aria-label="Ver la funda de seda natural">
-          <span className="hero2__halo" aria-hidden="true" />
-          <div className="hero2__stack">
-            <Img image={silk.gallery[0]} priority sizes="(max-width: 767px) 86vw, 44vw" />
-          </div>
-        </Link>
+        <KoiPond className="hero3__pond" />
+      </div>
+    </section>
+  )
+}
+
+const PHIL_R = 230
+// centro aproximado de la carpa sobre su arco, para centrarla en el círculo
+const PHIL_MID = [PHIL_R * Math.cos(-125 / PHIL_R), PHIL_R * Math.sin(-125 / PHIL_R)]
+
+/* ------------------------------------------------------------------ */
+/* 02 · Filosofía MUJO y Sakura (una sola composición editorial)       */
+/* ------------------------------------------------------------------ */
+function Philosophy() {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      const paths = el.querySelectorAll<SVGPathElement>('.koi-line path[pathLength]')
+      gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 72%', once: true } })
+      tl.to(paths, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut', stagger: 0.08 })
+        .from('.phil__fine', { opacity: 0, duration: 1 }, '-=1.2')
+        .from('.phil__flower', { scale: 0.4, opacity: 0, rotate: -40, transformOrigin: '50% 50%', duration: 1.2, ease: 'expo.out', stagger: 0.12 }, '-=1.4')
+      gsap.from('[data-ph]', {
+        y: 24,
+        opacity: 0,
+        duration: 1,
+        ease: 'expo.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: el, start: 'top 75%', once: true },
+      })
+    }, el)
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 300)
+    return () => {
+      window.clearTimeout(id)
+      ctx.revert()
+    }
+  }, [])
+
+  return (
+    <section ref={ref} id="esencia" className="phil" aria-labelledby="phil-title">
+      <div className="wrap phil__grid">
+        <figure className="phil__art" aria-hidden="true">
+          <svg viewBox="-210 -210 420 420">
+            <circle r="196" className="phil__ring" />
+            <circle r="186" className="phil__ring phil__ring--dots" />
+            <g transform={`rotate(-38) scale(1.3) translate(${-PHIL_MID[0]} ${-PHIL_MID[1]})`}>
+              <KoiLine R={PHIL_R} />
+            </g>
+            <g className="phil__fine">
+              <path d="M-150 120c20 0 20-10 40-10s20 10 40 10 20-10 40-10 20 10 40 10" />
+              <path d="M-110 144c20 0 20-10 40-10s20 10 40 10 20-10 40-10 20 10 40 10" />
+              <path d="M40 -150c14 0 14-7 28-7s14 7 28 7" />
+            </g>
+            <g className="phil__flower">
+              <Blossom size={30} x={118} y={-126} rotate={14} tone="pink" />
+            </g>
+            <g className="phil__flower">
+              <Blossom size={18} x={154} y={-84} rotate={-30} />
+            </g>
+          </svg>
+        </figure>
+        <div className="phil__text">
+          <p className="phil__kicker" data-ph>
+            <span lang="ja">桜</span> Nuestra esencia
+          </p>
+          <h2 id="phil-title" className="phil__title serif" data-ph>
+            Nada permanece igual. <br />
+            Por eso lo apreciamos.
+          </h2>
+          <p className="phil__body" data-ph>
+            MUJO viene de <em>Mujō</em> (無常), la palabra japonesa para lo que no permanece. Como la flor de sakura, que florece durante un
+            instante, elegimos detenernos en lo esencial: materiales nobles, objetos simples y los pequeños momentos de cada día.
+          </p>
+          <p className="phil__body phil__body--soft" data-ph>
+            En nuestra identidad, la sakura es lo efímero, el agua es el movimiento y las carpas koi, el equilibrio entre ambos.
+          </p>
+          <p className="phil__claim" data-ph>
+            {site.claim}
+          </p>
+        </div>
       </div>
     </section>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* 02 · Los dos productos                                              */
+/* 03 · Productos                                                      */
 /* ------------------------------------------------------------------ */
 function Products() {
   return (
     <section id="productos" className="prods" aria-labelledby="prods-title">
       <div className="wrap">
         <header className="prods__head">
+          <WaveDivider className="prods__wave" />
           <h2 id="prods-title" className="prods__title serif">
-            Nuestros productos
+            Lo esencial, todos los días.
           </h2>
         </header>
         <div className="prods__grid">
-          <ProductCard product={silk} />
-          <ProductCard product={smud} />
+          <ProductCard product={silk} hover={silk.gallery[0]} />
+          <ProductCard product={sakura} />
         </div>
       </div>
     </section>
@@ -139,74 +211,25 @@ function Products() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 · Nuestra esencia (todo el relato de marca en un solo bloque)    */
-/* ------------------------------------------------------------------ */
-function Essence() {
-  return (
-    <section id="esencia" className="ess2" aria-labelledby="ess-title">
-      <div className="wrap ess2__grid">
-        <figure className="ess2__img">
-          <Img image={silk.gallery[2]} sizes="(max-width: 767px) 100vw, 50vw" />
-        </figure>
-        <div className="ess2__text">
-          <p className="ess2__jp" lang="ja" aria-hidden="true">
-            無常
-          </p>
-          <h2 id="ess-title" className="ess2__title serif">
-            Nuestra esencia
-          </h2>
-          <p className="ess2__body">
-            <em>Mujō</em> es la palabra japonesa para lo que no permanece. De ahí viene nuestro nombre: una invitación a disfrutar los gestos de
-            todos los días mientras suceden. Por eso elegimos pocos productos, bien hechos, para dos momentos simples: el descanso y el
-            cuidado de la piel.
-          </p>
-          <p className="ess2__claim">{site.claim}</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* 04 · Diferenciales                                                  */
-/* ------------------------------------------------------------------ */
-const values = [
-  { t: 'Selección breve', d: 'Sólo lo que usaríamos todos los días. Nada para llenar una vidriera.' },
-  { t: 'Materiales nobles', d: 'Seda natural y cristal texturado: superficies que se sienten distintas.' },
-  { t: 'Para durar', d: 'Productos reutilizables, fáciles de cuidar, pensados para el uso diario.' },
-  { t: 'Atención personal', d: 'Te asesoramos por WhatsApp sobre color, disponibilidad y envío.' },
-]
-function Values() {
-  return (
-    <section className="vals" aria-label="Por qué MUJO">
-      <ul className="wrap vals__list">
-        {values.map((v, i) => (
-          <li key={v.t} className="vals__item">
-            <span className="vals__n">0{i + 1}</span>
-            <h3 className="vals__t">{v.t}</h3>
-            <p className="vals__d">{v.d}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* 05 · Contacto                                                       */
+/* 04 · Cierre y contacto                                              */
 /* ------------------------------------------------------------------ */
 function ContactBand() {
   return (
-    <section id="contacto" className="cta2" aria-labelledby="cta-title">
-      <div className="wrap cta2__grid">
-        <Seal size={34} className="cta2__seal" />
-        <h2 id="cta-title" className="cta2__title serif">
-          ¿Tenés dudas? Escribinos.
+    <section id="contacto" className="cta3" aria-labelledby="cta-title">
+      <svg className="cta3__seal" viewBox="-60 -60 120 120" aria-hidden="true">
+        <circle r="56" />
+        <circle r="50" className="cta3__seal-dots" />
+        <Blossom size={30} tone="line" />
+      </svg>
+      <div className="wrap cta3__grid">
+        <Logo className="cta3__logo" />
+        <h2 id="cta-title" className="cta3__title serif">
+          Escribinos cuando quieras.
         </h2>
-        <p className="cta2__sub">Respondemos personalmente consultas sobre precio, colores y envíos.</p>
-        <div className="cta2__actions">
+        <p className="cta3__sub">Te respondemos personalmente sobre colores, precio y envíos.</p>
+        <div className="cta3__actions">
           <WhatsAppCTA source="home">Consultar por WhatsApp</WhatsAppCTA>
-          <a className="cta2__num" href={whatsappLink({ source: 'contacto' })} target="_blank" rel="noopener noreferrer">
+          <a className="cta3__num" href={whatsappLink({ source: 'contacto' })} target="_blank" rel="noopener noreferrer">
             {site.whatsapp.display}
             <ArrowUpRight size={14} strokeWidth={1.4} aria-hidden="true" />
           </a>
@@ -220,7 +243,7 @@ export function NotFoundPage() {
   useSeo('Página no encontrada')
   return (
     <section className="nf2 wrap">
-      <p className="hero2__kicker">404</p>
+      <p className="hero3__kicker">404</p>
       <h1 className="serif">Esta página no existe.</h1>
       <Link to="/" className="pc__go">
         <span>Volver al inicio</span>

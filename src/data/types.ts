@@ -6,7 +6,7 @@
 
 export type ProductStatus = 'published' | 'draft' | 'hidden'
 export type Availability = 'consultar' | 'disponible' | 'sin-stock' | 'preventa'
-export type SourceStatus = 'cliente' | 'oficial-smud' | 'oficial-pendiente-autorizacion' | 'generativo' | 'propio'
+export type SourceStatus = 'cliente' | 'generativo' | 'propio'
 
 export interface ProductImage {
   src: string
@@ -22,6 +22,8 @@ export interface ProductImage {
   cutout?: boolean
   /** Foto de producto sobre fondo claro: se integra a la superficie con multiply. */
   blend?: boolean
+  /** Recorte que llega hasta el borde inferior (p. ej. una mano): se apoya sobre la base del lienzo. */
+  anchor?: 'bottom'
 }
 
 export interface ProductVideo {
@@ -78,7 +80,7 @@ export interface Product {
   route: string
   name: string
   shortName: string
-  brand: 'MUJO' | 'SMUD'
+  brand: 'MUJO' | 'Sakura'
   collection: 'descanso' | 'cuidado'
   category: string
   tagline: string
@@ -86,6 +88,8 @@ export interface Product {
   summary: string
   /** Marca o línea visible sobre el nombre. */
   line: string
+  /** Nombre corto visible en tarjetas, menú y footer. */
+  title: string
   description: string
   longDescription: string[]
   variants: ProductVariant[]

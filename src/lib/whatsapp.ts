@@ -5,7 +5,6 @@ export type InquirySource =
   | 'home'
   | 'hero'
   | 'experiencia-seda'
-  | 'universo-smud'
   | 'catalogo'
   | 'ficha'
   | 'ficha-sticky'
@@ -21,7 +20,6 @@ const sourceLabel: Record<InquirySource, string> = {
   home: 'Inicio',
   hero: 'Inicio',
   'experiencia-seda': 'Inicio · Experiencia seda',
-  'universo-smud': 'Inicio · Universo SMUD',
   catalogo: 'Catálogo',
   ficha: 'Ficha de producto',
   'ficha-sticky': 'Ficha de producto',
@@ -39,7 +37,7 @@ export const GENERAL_MESSAGE = 'Hola, MUJO. Me gustaría conocer más sobre sus 
 /** Arma el texto de la consulta según producto y variante. */
 export function buildInquiryMessage(product?: Product, variant?: ProductVariant): string {
   if (!product) return GENERAL_MESSAGE
-  if (product.brand === 'SMUD') {
+  if (product.brand === 'Sakura') {
     const name = variant ? `${product.inquiryName}, en color ${variant.name}` : product.inquiryName
     return `Hola, MUJO. Me interesa ${name}. Quisiera conocer más sobre el producto, su precio y disponibilidad.`
   }
