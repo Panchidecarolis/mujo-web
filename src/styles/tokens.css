@@ -4,9 +4,9 @@
    ========================================================================== */
 :root {
   /* Color · paleta MUJO v3 (referencia del cliente: rosa Dior, sakura, koi) */
-  --c-dior: #d6a9b0;           /* rosa Dior: identidad */
-  --c-dior-deep: #b9838c;      /* rosa Dior profundo: detalles y trazos */
-  --c-blush: #f2dfe2;          /* rosa sakura claro: fondos */
+  --c-dior: #cda8a4;           /* rosa Dior: identidad */
+  --c-dior-deep: #a9817d;      /* rosa Dior profundo: detalles y trazos */
+  --c-blush: #efe3df;          /* rosa sakura claro: fondos */
   --c-ivory: #f8f3eb;          /* marfil cálido: fondo dominante */
   --c-jade: #819c99;           /* verde agua desaturado: acento secundario (ondas) */
   --c-koi: #b96c52;            /* terracota koi: acento secundario */

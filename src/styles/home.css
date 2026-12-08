@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --surface: #f6ece9;
+  --surface: #f4ede8;
   --surface-2: #f1ece6;
 }
 
@@ -17,8 +17,8 @@
   padding-block: calc(var(--header-h) + 12px) clamp(28px, 4vw, 56px);
   background:
     radial-gradient(70% 80% at 78% 50%, rgba(248, 243, 235, 0.75), transparent 70%),
-    radial-gradient(60% 70% at 0% 100%, rgba(214, 169, 176, 0.45), transparent 70%),
-    linear-gradient(180deg, #f2dfe2 0%, #eed3d7 100%);
+    radial-gradient(60% 70% at 0% 100%, rgba(205, 168, 164, 0.45), transparent 70%),
+    linear-gradient(180deg, #efe3df 0%, #e7d5d0 100%);
   overflow: hidden;
   isolation: isolate;
 }
@@ -104,22 +104,22 @@
 }
 
 /* pétalos que caen sobre todo el hero */
-.hero3__petals {
+.petals {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
 }
-.hero3__petal {
+.petals__one {
   position: absolute;
   top: -40px;
   color: var(--c-dior);
   opacity: 0;
   animation: petal-fall linear infinite;
 }
-.hero3__petal:nth-child(even) {
-  color: #e7c2c8;
+.petals__one:nth-child(even) {
+  color: #dfc6c1;
 }
 @keyframes petal-fall {
   0% {
@@ -172,6 +172,24 @@
   }
 }
 
+/* rama de sakura que entra desde la esquina superior izquierda */
+.hero3__branch {
+  position: absolute;
+  top: calc(var(--header-h) - 30px);
+  left: -120px;
+  width: min(62vw, 820px);
+  transform: rotate(180deg) scaleY(-1);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000 30%, transparent 95%);
+}
+@media (max-width: 900px) {
+  .hero3__branch {
+    display: none;
+  }
+}
+
 /* ---------- Estanque (KoiPond) ---------- */
 .pond {
   position: relative;
@@ -194,7 +212,7 @@
   overflow: visible;
 }
 .pond__base {
-  filter: drop-shadow(0 30px 50px rgba(120, 72, 80, 0.16));
+  filter: drop-shadow(0 30px 50px rgba(110, 80, 74, 0.16));
 }
 .pond__fish-shift {
   /* las carpas quedan dentro del agua */
@@ -260,7 +278,7 @@
   }
 }
 .pond.is-paused *,
-.hero3:has(.pond.is-paused) .hero3__petal {
+.hero3:has(.pond.is-paused) .petals__one {
   animation-play-state: paused !important;
 }
 
@@ -368,10 +386,115 @@
   }
 }
 
-/* ---------- 03 Productos ---------- */
+/* ---------- 03 Historia ---------- */
+.story {
+  position: relative;
+  padding-block: clamp(150px, 19vw, 270px) clamp(64px, 8vw, 110px);
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(248, 243, 235, 0.7), transparent 70%),
+    linear-gradient(180deg, #efe3df 0%, #e7d5d0 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.story__petals {
+  z-index: 0;
+}
+.story__branch {
+  position: absolute;
+  top: clamp(-90px, -6vw, -30px);
+  left: 50%;
+  width: min(104vw, 1400px);
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+.branch-flower {
+  transform-box: view-box;
+}
+.story__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.story__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.story__kicker .sakura-mark,
+.story__n .sakura-mark {
+  color: var(--c-dior-deep);
+}
+.story__quote {
+  margin-top: 20px;
+  max-width: 24ch;
+  font-size: var(--fs-h2);
+  text-wrap: balance;
+  font-weight: 300;
+  line-height: 1.08;
+}
+.story__quote em {
+  display: block;
+  text-wrap: balance;
+  margin-top: 0.2em;
+  color: var(--c-dior-deep);
+}
+.story__beats {
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(40px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+  text-align: left;
+  width: 100%;
+}
+.story__beat {
+  padding-top: 18px;
+  border-top: 1px solid rgba(48, 45, 43, 0.16);
+}
+.story__n {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+}
+.story__t {
+  margin-top: 10px;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 400;
+}
+.story__d {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  max-width: 26rem;
+}
+@media (max-width: 767px) {
+  .story {
+    padding-top: 150px;
+  }
+  .story__branch {
+    width: 170vw;
+    left: 40%;
+  }
+  .story__beats {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ---------- 04 Productos ---------- */
 .prods {
   padding-block: clamp(48px, 7vw, 110px) clamp(56px, 8vw, 120px);
-  background: linear-gradient(180deg, var(--c-ivory) 0%, #f7eeec 100%);
+  background: linear-gradient(180deg, var(--c-ivory) 0%, #f6efea 100%);
 }
 .prods__head {
   flex-direction: column;
@@ -423,7 +546,7 @@
   display: block;
   aspect-ratio: 5 / 4;
   background:
-    radial-gradient(120% 90% at 50% 100%, rgba(214, 169, 176, 0.28), transparent 60%),
+    radial-gradient(120% 90% at 50% 100%, rgba(205, 168, 164, 0.28), transparent 60%),
     var(--surface);
   overflow: hidden;
   border-radius: 2px;
@@ -631,13 +754,27 @@
 }
 
 
-/* ---------- 04 Contacto ---------- */
+/* ---------- 05 Contacto ---------- */
+.cta3__branch {
+  position: absolute;
+  left: -80px;
+  bottom: -30px;
+  width: min(56vw, 640px);
+  opacity: 0.75;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .cta3__branch {
+    width: 110vw;
+    opacity: 0.4;
+  }
+}
 .cta3 {
   position: relative;
   padding-block: clamp(64px, 9vw, 130px);
   background:
     radial-gradient(60% 90% at 50% 0%, rgba(248, 243, 235, 0.55), transparent 70%),
-    linear-gradient(180deg, #eed3d7, #e5c3c9);
+    linear-gradient(180deg, #e7d5d0, #dcc4be);
   text-align: center;
   overflow: hidden;
 }
@@ -714,4 +851,14 @@
 .nf2 h1 {
   font-size: var(--fs-h2);
   font-weight: 300;
+}
+.pond__cluster--c {
+  transform-origin: 100% 0%;
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+.pond__cluster--d {
+  transform-origin: 0% 50%;
+  animation-duration: 12s;
+  animation-delay: -6s;
 }

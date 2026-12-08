@@ -9,10 +9,10 @@ import { whatsappLink } from '@/lib/whatsapp'
 import { ProductCard } from '@/components/ProductCard'
 import { WhatsAppCTA } from '@/components/ui'
 import { Logo } from '@/components/Brand'
-import { Blossom, KoiLine, KoiPond, LoosePetal, SakuraMark, WaveDivider } from '@/components/Koi'
+import { Blossom, KoiLine, KoiPond, LoosePetal, SakuraBranch, SakuraMark, WaveDivider } from '@/components/Koi'
 
 /**
- * Home en cuatro bloques: hero de marca · filosofía · productos · contacto.
+ * Home: hero de marca · filosofía · historia · productos · contacto.
  * `section` permite llegar a un bloque desde el menú o desde rutas antiguas.
  */
 export function HomePage({ section }: { section?: string }) {
@@ -32,6 +32,7 @@ export function HomePage({ section }: { section?: string }) {
     <>
       <Hero />
       <Philosophy />
+      <Story />
       <Products />
       <ContactBand />
     </>
@@ -50,6 +51,18 @@ const PETALS = [
   { left: '91%', delay: -9, dur: 25, size: 10 },
 ]
 
+function FallingPetals({ className = '' }: { className?: string }) {
+  return (
+    <div className={`petals ${className}`} aria-hidden="true">
+      {PETALS.map((p, i) => (
+        <span key={i} className="petals__one" style={{ left: p.left, animationDelay: `${p.delay}s`, animationDuration: `${p.dur}s` }}>
+          <LoosePetal size={p.size} />
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Hero() {
   const ref = useRef<HTMLElement>(null)
   const go = useSection()
@@ -66,13 +79,8 @@ function Hero() {
 
   return (
     <section ref={ref} className="hero3" aria-labelledby="hero-title">
-      <div className="hero3__petals" aria-hidden="true">
-        {PETALS.map((p, i) => (
-          <span key={i} className="hero3__petal" style={{ left: p.left, animationDelay: `${p.delay}s`, animationDuration: `${p.dur}s` }}>
-            <LoosePetal size={p.size} />
-          </span>
-        ))}
-      </div>
+      <FallingPetals />
+      <SakuraBranch className="hero3__branch" count={7} />
       <div className="wrap hero3__grid">
         <div className="hero3__text">
           <p className="hero3__kicker" data-in>
@@ -189,7 +197,86 @@ function Philosophy() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 · Productos                                                      */
+/* 03 · Historia: un relato breve, con la rama que florece al bajar     */
+/* ------------------------------------------------------------------ */
+const BEATS = [
+  {
+    t: 'Mirar lo simple',
+    d: 'En MUJO partimos de una idea: prestar atención a lo que está a mano. Un buen descanso, una piel cuidada, un rato para vos.',
+  },
+  {
+    t: 'Elegir con calma',
+    d: 'Por eso tenemos pocos productos y los elegimos sin apuro: materiales que se sienten distintos y objetos para usar todos los días.',
+  },
+  {
+    t: 'Notar el momento',
+    d: 'La noche sobre seda, la mañana sin prisa. Momentos breves que, como las flores, vale la pena mirar mientras están.',
+  },
+]
+
+function Story() {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      gsap.from('.branch-flower', {
+        scale: 0,
+        rotate: -60,
+        opacity: 0,
+        duration: 1.3,
+        ease: 'back.out(1.6)',
+        stagger: 0.09,
+        scrollTrigger: { trigger: el, start: 'top 70%', once: true },
+      })
+      gsap.from('.sakura-branch__wood path', {
+        strokeDasharray: 1400,
+        strokeDashoffset: 1400,
+        duration: 2,
+        ease: 'power2.inOut',
+        scrollTrigger: { trigger: el, start: 'top 75%', once: true },
+      })
+      gsap.from('[data-st]', {
+        y: 26,
+        opacity: 0,
+        duration: 1,
+        ease: 'expo.out',
+        stagger: 0.1,
+        scrollTrigger: { trigger: el, start: 'top 60%', once: true },
+      })
+    }, el)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section ref={ref} className="story" aria-labelledby="story-title">
+      <FallingPetals className="story__petals" />
+      <SakuraBranch className="story__branch" />
+      <div className="wrap story__inner">
+        <p className="story__kicker" data-st>
+          <SakuraMark size={12} /> Nuestra historia
+        </p>
+        <h2 id="story-title" className="story__quote serif" data-st>
+          Cada primavera, la sakura florece apenas unos días. <em>Y aun así, la esperamos todo el año.</em>
+        </h2>
+        <ol className="story__beats">
+          {BEATS.map((b, i) => (
+            <li key={b.t} className="story__beat" data-st>
+              <span className="story__n">
+                <SakuraMark size={14} /> 0{i + 1}
+              </span>
+              <h3 className="story__t serif">{b.t}</h3>
+              <p className="story__d">{b.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 04 · Productos                                                      */
 /* ------------------------------------------------------------------ */
 function Products() {
   return (
@@ -211,11 +298,12 @@ function Products() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 04 · Cierre y contacto                                              */
+/* 05 · Cierre y contacto                                              */
 /* ------------------------------------------------------------------ */
 function ContactBand() {
   return (
     <section id="contacto" className="cta3" aria-labelledby="cta-title">
+      <SakuraBranch className="cta3__branch" count={6} />
       <svg className="cta3__seal" viewBox="-60 -60 120 120" aria-hidden="true">
         <circle r="56" />
         <circle r="50" className="cta3__seal-dots" />

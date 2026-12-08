@@ -11,8 +11,8 @@ import { gsap, prefersReducedMotion } from '@/lib/motion'
    ========================================================================== */
 
 const C = {
-  dior: '#D6A9B0',
-  blush: '#F2DFE2',
+  dior: '#CDA8A4',
+  blush: '#EFE3DF',
   ivory: '#F8F3EB',
   jade: '#819C99',
   koi: '#B96C52',
@@ -165,9 +165,9 @@ export function Blossom({
       {!line && (
         <defs>
           <radialGradient id={`bp${uid}`} cx="0" cy="0" r={size} gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor={tone === 'pink' ? '#C98D97' : C.dior} />
-            <stop offset=".5" stopColor={tone === 'pink' ? C.dior : '#EFD3D7'} />
-            <stop offset="1" stopColor={tone === 'pink' ? '#EECBD0' : '#FCF5F3'} />
+            <stop offset="0" stopColor={tone === 'pink' ? '#B98F8B' : C.dior} />
+            <stop offset=".5" stopColor={tone === 'pink' ? C.dior : '#EDDAD6'} />
+            <stop offset="1" stopColor={tone === 'pink' ? '#E4C9C4' : '#FBF6F2'} />
           </radialGradient>
         </defs>
       )}
@@ -177,7 +177,7 @@ export function Blossom({
           d={petal}
           transform={`rotate(${a})`}
           fill={line ? 'none' : `url(#bp${uid})`}
-          stroke={line ? 'currentColor' : '#C4909A'}
+          stroke={line ? 'currentColor' : '#B8948F'}
           strokeOpacity={line ? 1 : 0.45}
           strokeWidth={line ? 1 : 0.6}
         />
@@ -366,17 +366,17 @@ export function KoiPond({ className = '' }: { className?: string }) {
             <radialGradient id="pond-water" cx="0" cy="0" r="262" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#FBF7F1" />
               <stop offset=".72" stopColor="#F6EEE7" />
-              <stop offset="1" stopColor="#EFDCDC" />
+              <stop offset="1" stopColor="#EEE1DB" />
             </radialGradient>
             <clipPath id="pond-clip">
               <circle r="256" />
             </clipPath>
           </defs>
           <circle r="276" fill="none" stroke={C.ink} strokeOpacity=".14" strokeWidth=".8" />
-          <circle r="272" fill="#EBD3D7" fillOpacity=".55" />
-          <circle r="268" fill="none" stroke="#C99AA2" strokeOpacity=".7" strokeWidth="4" strokeDasharray=".01 9" strokeLinecap="round" />
+          <circle r="272" fill="#E9DBD6" fillOpacity=".55" />
+          <circle r="268" fill="none" stroke="#BE9E99" strokeOpacity=".7" strokeWidth="4" strokeDasharray=".01 9" strokeLinecap="round" />
           <circle r="264" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1" />
-          <circle r="261" fill="#EAD3D6" />
+          <circle r="261" fill="#E8DAD5" />
           <circle r="256" fill="url(#pond-water)" />
           {/* trabas del borde, reinterpretadas */}
           {[-90, 90].map((a) => (
@@ -387,7 +387,7 @@ export function KoiPond({ className = '' }: { className?: string }) {
               width="18"
               height="10"
               rx="3"
-              fill="#EAD3D6"
+              fill="#E8DAD5"
               stroke={C.ink}
               strokeOpacity=".25"
               strokeWidth=".8"
@@ -435,7 +435,7 @@ export function KoiPond({ className = '' }: { className?: string }) {
         <svg className="pond__drift" viewBox={VB}>
           <g clipPath="url(#pond-clip)">
             {DRIFT.map((d, i) => (
-              <path key={i} d={sakuraPetal(d.size * 2)} fill={i % 2 ? C.dior : '#EAC3C9'} fillOpacity=".95" transform={animate ? undefined : `translate(${-150 + i * 70} ${-80 + i * 40})`}>
+              <path key={i} d={sakuraPetal(d.size * 2)} fill={i % 2 ? C.dior : '#E2C8C3'} fillOpacity=".95" transform={animate ? undefined : `translate(${-150 + i * 70} ${-80 + i * 40})`}>
                 {animate && (
                   <>
                     <animateMotion path={d.path} dur={`${d.dur}s`} begin={`${d.delay}s`} repeatCount="indefinite" rotate="auto" />
@@ -463,16 +463,26 @@ export function KoiPond({ className = '' }: { className?: string }) {
             <Leaf x={-232} y={204} rot={20} />
             <Blossom size={32} x={-200} y={158} rotate={-8} />
             <Blossom size={22} x={-246} y={214} rotate={30} tone="pink" />
+            <Blossom size={18} x={-150} y={218} rotate={60} />
             <Bud x={-180} y={118} rot={-40} />
           </g>
-          <Blossom size={16} x={248} y={124} rotate={18} tone="pink" />
+          <g className="pond__cluster pond__cluster--c">
+            <path d="M300 60 C282 84 270 110 262 140" fill="none" stroke="#7d6a63" strokeOpacity=".5" strokeWidth="1.6" strokeLinecap="round" />
+            <Blossom size={24} x={262} y={112} rotate={18} />
+            <Blossom size={17} x={276} y={156} rotate={-12} tone="pink" />
+            <Bud x={288} y={74} rot={20} />
+          </g>
+          <g className="pond__cluster pond__cluster--d">
+            <Blossom size={20} x={-238} y={-128} rotate={8} tone="pink" />
+            <Blossom size={14} x={-258} y={-92} rotate={-30} />
+          </g>
         </svg>
       </div>
     </div>
   )
 }
 
-function Leaf({ x, y, rot }: { x: number; y: number; rot: number }) {
+export function Leaf({ x, y, rot }: { x: number; y: number; rot: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
       <path d="M0 0C8 -8 22 -9 34 0C22 9 8 8 0 0Z" fill={C.jade} fillOpacity=".55" />
@@ -481,11 +491,57 @@ function Leaf({ x, y, rot }: { x: number; y: number; rot: number }) {
   )
 }
 
-function Bud({ x, y, rot }: { x: number; y: number; rot: number }) {
+export function Bud({ x, y, rot }: { x: number; y: number; rot: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
       <path d="M0 0C-5 -6 -4 -14 0 -18C4 -14 5 -6 0 0Z" fill={C.dior} />
       <path d="M0 2C-3 -2 -4 -5 -3 -8M0 2C3 -2 4 -5 3 -8" fill="none" stroke={C.jade} strokeWidth="1" />
     </g>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Rama de sakura: recurso para el hero, la historia y el cierre        */
+/* ------------------------------------------------------------------ */
+type BranchFlower = { x: number; y: number; s: number; r: number; tone?: 'light' | 'pink' }
+const BRANCH_FLOWERS: BranchFlower[] = [
+  { x: 150, y: 196, s: 24, r: 10, tone: 'pink' },
+  { x: 236, y: 150, s: 32, r: -8 },
+  { x: 292, y: 182, s: 20, r: 30, tone: 'pink' },
+  { x: 352, y: 108, s: 36, r: 18 },
+  { x: 410, y: 150, s: 24, r: -24 },
+  { x: 470, y: 84, s: 28, r: 6, tone: 'pink' },
+  { x: 528, y: 118, s: 34, r: 40 },
+  { x: 600, y: 70, s: 22, r: -14 },
+  { x: 650, y: 104, s: 26, r: 22, tone: 'pink' },
+  { x: 716, y: 58, s: 18, r: 0 },
+]
+
+/**
+ * Rama horizontal con flores. `count` limita cuántas flores se muestran (de izquierda a derecha).
+ * Las flores llevan la clase `branch-flower` para animarlas con el scroll.
+ */
+export function SakuraBranch({ className = '', count = BRANCH_FLOWERS.length }: { className?: string; count?: number }) {
+  return (
+    <svg className={`sakura-branch ${className}`} viewBox="0 0 800 260" fill="none" aria-hidden="true">
+      <g stroke="#7d6a63" strokeLinecap="round" className="sakura-branch__wood">
+        <path d="M-10 250C60 230 120 214 190 186S300 140 360 118 470 92 540 104 640 84 720 56 790 40 810 36" strokeWidth="3" strokeOpacity=".55" />
+        <path d="M236 160C246 132 262 112 290 96" strokeWidth="1.6" strokeOpacity=".5" />
+        <path d="M352 118C370 136 392 146 414 150" strokeWidth="1.4" strokeOpacity=".5" />
+        <path d="M470 98C480 74 500 60 524 52" strokeWidth="1.4" strokeOpacity=".5" />
+        <path d="M600 84C620 96 640 102 660 104" strokeWidth="1.2" strokeOpacity=".5" />
+      </g>
+      <Leaf x={196} y={176} rot={-130} />
+      <Leaf x={446} y={102} rot={-170} />
+      <Leaf x={684} y={74} rot={20} />
+      {BRANCH_FLOWERS.slice(0, count).map((f, i) => (
+        <g key={i} className="branch-flower" style={{ transformOrigin: `${f.x}px ${f.y}px` }}>
+          <Blossom size={f.s} x={f.x} y={f.y} rotate={f.r} tone={f.tone ?? 'light'} />
+        </g>
+      ))}
+      <Bud x={292} y={94} rot={50} />
+      <Bud x={524} y={50} rot={70} />
+      <Bud x={770} y={42} rot={60} />
+    </svg>
   )
 }
