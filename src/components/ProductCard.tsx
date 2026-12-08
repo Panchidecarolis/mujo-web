@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent } from 'react'
+import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Product } from '@/data/types'
 import { getVariant } from '@/data/products'
@@ -10,28 +10,17 @@ import { Img } from './ui'
  * Tarjeta de producto de la home.
  * - Las fotos de todas las variantes viven apiladas sobre el mismo lienzo: cambiar de color
  *   es un crossfade, sin saltos de layout ni de escala.
- * - Al pasar el cursor, una máscara circular que sigue al puntero revela la foto de uso.
  */
-export function ProductCard({ product, secondary, className = '' }: { product: Product; secondary: Product['gallery'][number]; className?: string }) {
+export function ProductCard({ product, className = '' }: { product: Product; className?: string }) {
   const [vid, setVid] = useState(product.defaultVariant)
   const v = getVariant(product, vid)
-  const stage = useRef<HTMLAnchorElement>(null)
-
-  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
-    if (e.pointerType !== 'mouse' || !stage.current) return
-    const r = stage.current.getBoundingClientRect()
-    stage.current.style.setProperty('--x', `${((e.clientX - r.left) / r.width) * 100}%`)
-    stage.current.style.setProperty('--y', `${((e.clientY - r.top) / r.height) * 100}%`)
-  }
 
   return (
     <article className={`pc pc--${product.collection} ${className}`}>
       <Link
-        ref={stage}
         to={product.route}
         state={{ color: v.id }}
         className="pc__stage"
-        onPointerMove={onMove}
         data-cursor="Ver producto"
         aria-label={`${product.name}, color ${v.name}. Ver producto`}
       >
@@ -40,9 +29,6 @@ export function ProductCard({ product, secondary, className = '' }: { product: P
             <Img image={x.images[0]} sizes="(max-width: 767px) 92vw, 46vw" className={x.images[0].blend ? 'is-blend' : ''} />
           </span>
         ))}
-        <span className="pc__reveal" aria-hidden="true">
-          <Img image={secondary} sizes="46vw" />
-        </span>
       </Link>
 
       <div className="pc__body">

@@ -34,7 +34,6 @@ function ProductLayout({ product }: { product: Product }) {
   // Primera foto de cada variante (para el crossfade) + fotos extra del producto.
   const extras = useMemo<ProductImage[]>(() => [...v.images.slice(1), ...product.gallery], [v, product])
   const other = isSilk ? smud : silk
-  const needsCredit = product.gallery.some((g) => g.source === 'oficial-pendiente-autorizacion')
 
   return (
     <>
@@ -42,7 +41,6 @@ function ProductLayout({ product }: { product: Product }) {
         <div className="wrap pd__grid">
           <div className="pd__gallery">
             <ProductGallery variants={product.variants} active={vid} extras={extras} label={`${product.name}, color ${v.name}`} />
-            {needsCredit && <p className="pd__credit">Imágenes: trysmud.com · uso sujeto a autorización de SMUD.</p>}
           </div>
 
           <div className="pd__info">

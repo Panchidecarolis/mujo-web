@@ -131,8 +131,8 @@ function Products() {
           <p className="prods__note">Una selección breve, a propósito. Elegí el color y consultanos por WhatsApp.</p>
         </header>
         <div className="prods__grid">
-          <ProductCard product={silk} secondary={silk.gallery[1]} />
-          <ProductCard product={smud} secondary={smud.gallery[1]} />
+          <ProductCard product={silk} />
+          <ProductCard product={smud} />
         </div>
       </div>
     </section>

@@ -182,14 +182,11 @@ img.is-blend {
   aspect-ratio: 5 / 4;
   background: var(--surface);
   overflow: hidden;
-  --x: 50%;
-  --y: 50%;
 }
 .pc--cuidado .pc__stage {
   background: var(--surface-2);
 }
-.pc__shot,
-.pc__reveal {
+.pc__shot {
   position: absolute;
   inset: 0;
 }
@@ -213,22 +210,6 @@ img.is-blend {
 }
 .pc__stage:hover .pc__shot img {
   transform: scale(1.03);
-}
-/* Revelado con máscara circular que sigue al cursor */
-.pc__reveal {
-  clip-path: circle(0% at var(--x) var(--y));
-  transition: clip-path 0.9s var(--ease-expo);
-  z-index: 2;
-}
-.pc__reveal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-@media (hover: hover) and (pointer: fine) {
-  .pc__stage:hover .pc__reveal {
-    clip-path: circle(26% at var(--x) var(--y));
-  }
 }
 .pc__body {
   display: grid;

@@ -537,3 +537,18 @@
     padding-bottom: 72px;
   }
 }
+
+/* SMUD: hasta tener los PNG sin fondo, la superficie toma el gris claro de las fotos oficiales */
+:root {
+  --smud-bg: #eceded;
+}
+.pc--cuidado .pc__stage,
+.pd--cuidado .pg2__stage,
+.pd--cuidado .pg2__thumb,
+.mega2__card--cuidado .mega2__img {
+  background: var(--smud-bg);
+}
+.pc--cuidado .pc__shot img,
+.pd--cuidado .pg2__layer img {
+  padding: 0;
+}

@@ -6,7 +6,7 @@
 
 export type ProductStatus = 'published' | 'draft' | 'hidden'
 export type Availability = 'consultar' | 'disponible' | 'sin-stock' | 'preventa'
-export type SourceStatus = 'cliente' | 'oficial-pendiente-autorizacion' | 'generativo' | 'propio'
+export type SourceStatus = 'cliente' | 'oficial-smud' | 'oficial-pendiente-autorizacion' | 'generativo' | 'propio'
 
 export interface ProductImage {
   src: string
