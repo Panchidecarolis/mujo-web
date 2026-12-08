@@ -128,7 +128,6 @@ function Products() {
           <h2 id="prods-title" className="prods__title serif">
             Nuestros productos
           </h2>
-          <p className="prods__note">Una selección breve, a propósito. Elegí el color y consultanos por WhatsApp.</p>
         </header>
         <div className="prods__grid">
           <ProductCard product={silk} />
