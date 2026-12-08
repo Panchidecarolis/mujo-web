@@ -18,6 +18,8 @@ export interface ProductImage {
   /** Indica si la imagen debe reemplazarse antes de publicar. */
   provisional?: boolean
   caption?: string
+  /** PNG recortado sin fondo: se muestra entero (contain) sobre la superficie. */
+  cutout?: boolean
 }
 
 export interface ProductVideo {

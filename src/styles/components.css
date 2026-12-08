@@ -1583,3 +1583,10 @@
   color: var(--ink-soft);
   max-width: 60ch;
 }
+
+/* Fotos de producto recortadas (PNG sin fondo): se ven enteras, flotando sobre la superficie */
+img.is-cutout {
+  object-fit: contain !important;
+  padding: clamp(0.75rem, 7%, 3rem);
+  filter: drop-shadow(0 18px 22px rgba(60, 40, 35, 0.14));
+}

@@ -13,11 +13,11 @@ const img = (
 /* ------------------------------------------------------------------ */
 
 const silkStack = img(
-  'images/silk/stack-cuatro-colores.webp',
+  'images/silk/stack-cuatro-colores.png',
   'Cuatro fundas de almohada de seda apiladas: rosa Dior, beige, gris y negro',
-  793,
-  695,
-  { caption: 'Las cuatro variantes' },
+  727,
+  654,
+  { caption: 'Las cuatro variantes', cutout: true },
 )
 const silkAmbient = img(
   'images/silk/ambiente-beige.webp',
@@ -58,7 +58,7 @@ export const silk: Product = {
       ambient: '#F2E2DE',
       ambientInk: '#2E2624',
       availability: 'consultar',
-      images: [img('images/silk/funda-rosa-dior.webp', 'Funda de almohada de seda color rosa Dior', 1200, 900)],
+      images: [img('images/silk/funda-rosa-dior.png', 'Funda de almohada de seda color rosa Dior', 756, 454, { cutout: true })],
     },
     {
       id: 'beige',
@@ -67,7 +67,7 @@ export const silk: Product = {
       ambient: '#EFE5D7',
       ambientInk: '#2E2A25',
       availability: 'consultar',
-      images: [img('images/silk/funda-beige.webp', 'Funda de almohada de seda color beige', 1200, 900), silkAmbient],
+      images: [img('images/silk/funda-beige.png', 'Funda de almohada de seda color beige', 756, 454, { cutout: true }), silkAmbient],
     },
     {
       id: 'gris',
@@ -76,7 +76,7 @@ export const silk: Product = {
       ambient: '#E5E3DF',
       ambientInk: '#2A2928',
       availability: 'consultar',
-      images: [img('images/silk/funda-gris.webp', 'Funda de almohada de seda color gris', 1200, 900)],
+      images: [img('images/silk/funda-gris.png', 'Funda de almohada de seda color gris', 756, 454, { cutout: true })],
     },
     {
       id: 'negro',
@@ -85,7 +85,7 @@ export const silk: Product = {
       ambient: '#2C2A28',
       ambientInk: '#F4EEE6',
       availability: 'consultar',
-      images: [img('images/silk/funda-negro.webp', 'Funda de almohada de seda color negro', 1200, 900)],
+      images: [img('images/silk/funda-negro.png', 'Funda de almohada de seda color negro', 756, 454, { cutout: true })],
     },
   ],
   defaultVariant: 'rosa-dior',
