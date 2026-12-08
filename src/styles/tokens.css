@@ -1,0 +1,98 @@
+/* ==========================================================================
+   MUJO — Design tokens
+   Cambiar aquí la identidad después de la devolución del cliente.
+   ========================================================================== */
+:root {
+  /* Color · base */
+  --c-ivory: #f7f3ed;          /* marfil cálido: fondo dominante */
+  --c-silk: #fdfbf7;           /* blanco seda */
+  --c-beige: #e8ded2;          /* beige natural */
+  --c-sakura: #e5c0be;         /* rosa sakura: acento de la colección seda */
+  --c-powder: #c9a09e;         /* rosa empolvado */
+  --c-taupe: #a89a8d;          /* taupe: sólo decorativo (contraste bajo) */
+  --c-graphite: #343230;       /* grafito cálido */
+  --c-ink: #222220;            /* negro tinta */
+  --c-seal: #a65350;           /* rojo sello */
+  /* Color · universo SMUD (mineral) */
+  --c-stone: #dedbd5;
+  --c-mist: #eceae5;
+  --c-slate: #6f706c;
+  --c-clay: #b9afa3;
+
+  /* Color · roles */
+  --bg: var(--c-ivory);
+  --bg-raised: var(--c-silk);
+  --ink: var(--c-ink);
+  --ink-soft: #5c5650;         /* texto secundario: 6.6:1 sobre marfil */
+  --ink-faint: #85796e;        /* metadatos: 4.1:1, sólo textos ≥ 14px */
+  --line: rgba(34, 34, 32, 0.14);
+  --line-strong: rgba(34, 34, 32, 0.32);
+  --accent: var(--c-seal);
+  --focus: #8a3f3c;
+
+  /* Tipografía */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
+  --fs-mega: clamp(4.2rem, 15vw, 15rem);
+  --fs-display: clamp(3.1rem, 8.2vw, 8.6rem);
+  --fs-h1: clamp(2.6rem, 5.4vw, 5.6rem);
+  --fs-h2: clamp(2.1rem, 3.9vw, 3.9rem);
+  --fs-h3: clamp(1.5rem, 2.2vw, 2.15rem);
+  --fs-lead: clamp(1.12rem, 1.35vw, 1.32rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  --lh-tight: 0.98;
+  --lh-title: 1.06;
+  --lh-body: 1.65;
+  --track-logo: 0.42em;
+  --track-caps: 0.22em;
+  --track-tight: -0.015em;
+
+  /* Espaciado (escala 4/8) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --margin: clamp(20px, 5.2vw, 96px);
+  --gutter: clamp(14px, 2vw, 32px);
+  --section: clamp(96px, 13vw, 210px);
+
+  /* Bordes */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-pill: 999px;
+  --hair: 1px solid var(--line);
+
+  /* Movimiento */
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 620ms;
+  --dur-4: 1100ms;
+  --ease-silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --max: 1480px;
+  --max-text: 38rem;
+  --header-h: 76px;
+
+  /* Breakpoints (referencia; en CSS se usan literales):
+     sm 600px · md 768px · lg 1024px · xl 1440px · xxl 1920px */
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 64px;
+  }
+}

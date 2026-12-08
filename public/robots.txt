@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Dominio definitivo pendiente de confirmación
+Sitemap: https://mujo.com.ar/sitemap.xml

@@ -1,0 +1,110 @@
+/**
+ * Modelo de producto preparado para un e-commerce futuro.
+ * Hoy se alimenta con datos locales; mañana puede venir de un CMS o de Shopify/Tiendanube
+ * sin reconstruir las fichas: los componentes sólo consumen este contrato.
+ */
+
+export type ProductStatus = 'published' | 'draft' | 'hidden'
+export type Availability = 'consultar' | 'disponible' | 'sin-stock' | 'preventa'
+export type SourceStatus = 'cliente' | 'oficial-pendiente-autorizacion' | 'generativo' | 'propio'
+
+export interface ProductImage {
+  src: string
+  alt: string
+  width: number
+  height: number
+  /** Origen del recurso, para el registro de fuentes. */
+  source: SourceStatus
+  /** Indica si la imagen debe reemplazarse antes de publicar. */
+  provisional?: boolean
+  caption?: string
+}
+
+export interface ProductVideo {
+  src: string
+  poster: string
+  alt: string
+  source: SourceStatus
+  provisional?: boolean
+}
+
+export interface ProductVariant {
+  id: string
+  name: string
+  /** Color de muestra del selector. */
+  swatch: string
+  /** Color ambiental de la sección cuando la variante está activa. */
+  ambient: string
+  /** Color de texto apto sobre `ambient`. */
+  ambientInk: string
+  images: ProductImage[]
+  hoverImage?: ProductImage
+  sku?: string
+  availability: Availability
+  price?: number
+  /** Aclaraciones pendientes sobre la variante. */
+  note?: string
+}
+
+export interface Spec {
+  label: string
+  value: string
+  pending?: boolean
+}
+
+export interface Benefit {
+  title: string
+  text: string
+}
+
+export interface Step {
+  title: string
+  text: string
+}
+
+export interface FaqItem {
+  q: string
+  a: string
+  pending?: boolean
+}
+
+export interface Product {
+  id: string
+  slug: string
+  route: string
+  name: string
+  shortName: string
+  brand: 'MUJO' | 'SMUD'
+  collection: 'descanso' | 'cuidado'
+  category: string
+  tagline: string
+  description: string
+  longDescription: string[]
+  variants: ProductVariant[]
+  defaultVariant: string
+  gallery: ProductImage[]
+  videos: ProductVideo[]
+  specs: Spec[]
+  benefits: Benefit[]
+  usage?: Step[]
+  care?: { items: string[]; pending: boolean }
+  faq: FaqItem[]
+  availability: Availability
+  price?: number
+  sku?: string
+  status: ProductStatus
+  /** Texto del producto para el mensaje de WhatsApp. */
+  inquiryName: string
+  seo: { title: string; description: string }
+  /** Notas internas: datos a confirmar antes de publicar. */
+  pendingNotes: string[]
+}
+
+export interface Collection {
+  id: 'descanso' | 'cuidado'
+  route: string
+  name: string
+  ritual: string
+  intro: string
+  mood: string
+}
